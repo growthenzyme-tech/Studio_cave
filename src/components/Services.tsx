@@ -42,28 +42,24 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative z-40 w-full bg-transparent text-[#171815]"
+      className="relative z-40 w-full scroll-mt-16 bg-transparent text-[#171815] md:scroll-mt-20"
     >
       <div className="w-full px-4 pb-14 pt-20 sm:px-8 md:px-12 md:pb-20 md:pt-24 lg:px-16 lg:pb-24 lg:pt-28">
         {/* Editorial monograph section header */}
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#171815]/14 pb-8 md:mb-12 md:flex-row md:items-end">
+        <div className="mb-10 border-b border-[#171815]/14 pb-8 md:mb-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 pb-4">
               <span aria-hidden="true" className="h-px w-8 bg-[#171815]/45" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#3a4a52]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#151717]">
                 OUR SERVICES
               </p>
             </div>
 
             <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]">
-              Spaces Designed With Purpose.
+              Spaces Designed{" "}
+              <span className="text-[#151717]">With Purpose.</span>
             </h2>
           </div>
-
-          <p className="max-w-sm text-sm leading-[1.7] text-[#2c3940] md:text-right">
-            Select a discipline to explore its full architectural scope across
-            design, interiors, structural build, and turnkey delivery.
-          </p>
         </div>
 
         {/* Sharp rectangular expanding gallery on md+, vertical strips on mobile */}
@@ -122,9 +118,9 @@ export default function Services() {
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${isActive
                     ? isSubOpen
-                      ? "bg-gradient-to-t from-[#171815]/92 via-[#171815]/68 to-[#171815]/18"
-                      : "bg-[linear-gradient(180deg,rgba(23,24,21,0.28)_0%,rgba(23,24,21,0.02)_26%,rgba(23,24,21,0.18)_58%,rgba(23,24,21,0.86)_100%)]"
-                    : "bg-gradient-to-t from-[#171815]/82 via-[#171815]/28 to-[#171815]/14"
+                      ? "bg-gradient-to-t from-[#171815]/95 via-[#171815]/75 to-[#171815]/25 md:from-[#171815]/92 md:via-[#171815]/68 md:to-[#171815]/18"
+                      : "bg-[linear-gradient(180deg,rgba(23,24,21,0.36)_0%,rgba(23,24,21,0.08)_26%,rgba(23,24,21,0.36)_56%,rgba(23,24,21,0.92)_100%)] md:bg-[linear-gradient(180deg,rgba(23,24,21,0.28)_0%,rgba(23,24,21,0.02)_26%,rgba(23,24,21,0.18)_58%,rgba(23,24,21,0.86)_100%)]"
+                    : "bg-gradient-to-r from-[#171815]/88 via-[#171815]/68 to-[#171815]/42 md:bg-gradient-to-t md:from-[#171815]/82 md:via-[#171815]/28 md:to-[#171815]/14"
                     }`}
                 />
 
@@ -153,7 +149,7 @@ export default function Services() {
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-[#f5f3ee]/35 bg-[#171815]/48 text-[#e2c99b] backdrop-blur-md transition-all duration-300 group-hover:border-[#e2c99b] group-hover:bg-[#171815]/75 group-hover:text-[#f5f3ee]">
                         <IconComponent size={18} strokeWidth={1.65} />
                       </span>
-                      <span className="text-base font-semibold uppercase tracking-[0.08em] text-[#f5f3ee] md:hidden">
+                      <span className="text-lg font-bold uppercase tracking-[0.06em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-xl md:hidden">
                         {service.title}
                       </span>
                     </div>
@@ -169,7 +165,7 @@ export default function Services() {
                         aria-hidden="true"
                         className="h-px w-8 bg-[#e2c99b]/85"
                       />
-                      <span className="text-[10.5px] font-semibold uppercase tracking-[0.26em] text-[#f5f3ee]/88">
+                      <span className="text-[10.5px] font-bold uppercase tracking-[0.26em] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)] md:font-semibold md:text-[#f5f3ee]/88 md:drop-shadow-none">
                         {service.introLabel}
                       </span>
                     </div>
@@ -183,7 +179,7 @@ export default function Services() {
                           </span>
 
                           <div className="min-w-0 max-w-2xl">
-                            <h3 className="text-3xl font-semibold uppercase leading-[1.02] tracking-[-0.03em] text-[#f5f3ee] sm:text-4xl lg:text-[2.75rem] xl:text-[3.15rem]">
+                            <h3 className="text-[1.9rem] font-bold uppercase leading-[1.02] tracking-[-0.03em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-4xl md:font-semibold md:text-[#f5f3ee] md:drop-shadow-none lg:text-[2.75rem] xl:text-[3.15rem]">
                               {service.title}
                             </h3>
                             <p
@@ -262,7 +258,7 @@ export default function Services() {
                                         }`}
                                     />
                                     <span className="min-w-0 flex-1">
-                                      <span className="block text-sm font-semibold tracking-[0.02em] text-[#f5f3ee] leading-[1.3] sm:text-[15px] lg:text-base">
+                                      <span className="block text-[15px] font-bold tracking-[0.02em] text-white leading-[1.3] md:font-semibold md:text-[#f5f3ee] lg:text-base">
                                         {sub.title}
                                       </span>
                                     </span>

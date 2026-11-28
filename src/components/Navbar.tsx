@@ -1,19 +1,77 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
+type SectionTheme = "hero-top" | "hero" | "about" | "services" | "featured-film";
+
+const SECTION_NAV_STYLES: Record<
+  SectionTheme,
+  { header: string; drawer: string }
+> = {
+  "hero-top": {
+    header: "border-b border-transparent bg-transparent",
+    drawer: "bg-[#b6d0e6]/95",
+  },
+  hero: {
+    header:
+      "border-b border-[#171815]/10 bg-[#b6d0e6]/82 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.22)] backdrop-blur-md",
+    drawer: "bg-[#b6d0e6]/95",
+  },
+  about: {
+    header:
+      "border-b border-[#171815]/10 bg-[#e9e8e3]/88 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.22)] backdrop-blur-md",
+    drawer: "bg-[#e9e8e3]/95",
+  },
+  services: {
+    header:
+      "border-b border-[#171815]/10 bg-[#dbe4ee]/88 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.22)] backdrop-blur-md",
+    drawer: "bg-[#dbe4ee]/95",
+  },
+  "featured-film": {
+    header:
+      "border-b border-[#171815]/10 bg-[#f1ded0]/88 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.22)] backdrop-blur-md",
+    drawer: "bg-[#f1ded0]/95",
+  },
+};
+
 export default function Navbar() {
   const [visible, setVisible] = useState(true);
+  const [sectionTheme, setSectionTheme] = useState<SectionTheme>("hero-top");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
 
+    const resolveSectionTheme = (scrollY: number): SectionTheme => {
+      if (scrollY <= 24) return "hero-top";
+
+      const probeY = 72;
+      const featuredEl = document.getElementById("featured-film");
+      if (featuredEl && featuredEl.getBoundingClientRect().top <= probeY) {
+        return "featured-film";
+      }
+
+      const servicesEl = document.getElementById("services");
+      if (servicesEl && servicesEl.getBoundingClientRect().top <= probeY) {
+        return "services";
+      }
+
+      const aboutEl = document.querySelector<HTMLElement>(
+        'section[aria-label="About Studio Cave"]'
+      );
+      if (aboutEl && aboutEl.getBoundingClientRect().top <= probeY) {
+        return "about";
+      }
+
+      return "hero";
+    };
+
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      const nextTheme = resolveSectionTheme(currentScrollY);
+      setSectionTheme((prev) => (prev === nextTheme ? prev : nextTheme));
 
       if (currentScrollY <= 10) {
         setVisible(true);
@@ -27,10 +85,13 @@ export default function Navbar() {
       lastScrollY = currentScrollY;
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
   }, []);
 
@@ -44,13 +105,20 @@ export default function Navbar() {
     { label: "Contact", href: "#contact" },
   ];
 
+  const activeTheme: SectionTheme =
+    menuOpen && sectionTheme === "hero-top" ? "hero" : sectionTheme;
+  const activeStyle = SECTION_NAV_STYLES[activeTheme];
+  const isCompact = activeTheme !== "hero-top" || menuOpen;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[100] w-full transition-transform duration-500 ease-in-out ${
-        visible ? "translate-y-0" : "-translate-y-full"
-      }`}
+      className={`fixed inset-x-0 top-0 z-[100] w-full transition-all duration-500 ease-in-out ${visible ? "translate-y-0" : "-translate-y-full"
+        } ${activeStyle.header}`}
     >
-      <div className="flex items-center justify-between px-6 py-6 md:px-12 lg:px-20">
+      <div
+        className={`flex items-center justify-between px-5 transition-[padding] duration-300 sm:px-6 md:px-12 lg:px-20 ${isCompact ? "py-3.5 md:py-4" : "py-4 md:py-6"
+          }`}
+      >
         {/* LOGO */}
         <Link
           href="/"
@@ -96,7 +164,9 @@ export default function Navbar() {
 
       {/* MOBILE MENU */}
       <div
-        className={`absolute left-0 right-0 top-full overflow-hidden bg-[#e9e8e3]/95 backdrop-blur-xl transition-all duration-300 md:hidden ${
+        className={`absolute left-0 right-0 top-full overflow-hidden backdrop-blur-xl transition-all duration-300 md:hidden ${
+          activeStyle.drawer
+        } ${
           menuOpen
             ? "max-h-[400px] opacity-100"
             : "max-h-0 opacity-0 pointer-events-none"

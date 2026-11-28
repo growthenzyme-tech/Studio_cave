@@ -262,7 +262,7 @@ export default function AboutStudioCave() {
                   Studio Cave is an architecture, interior design, construction,
                   and turnkey-solutions practice{" "}
                 </span>
-                <span className="text-[#9da19e]">
+                <span className="text-[#151717]">
                   guided by aesthetics, functionality, context, and disciplined
                   execution from concept to final handover.
                 </span>
@@ -274,7 +274,7 @@ export default function AboutStudioCave() {
           <div
             ref={img1FrameRef}
             className="
-              absolute left-3 top-[68px] z-30 h-[22svh] w-[44vw] overflow-hidden bg-[#e9e8e3] will-change-[clip-path]
+              absolute left-3 top-[74px] z-30 h-[22svh] w-[44vw] overflow-hidden bg-[#e9e8e3] will-change-[clip-path]
               md:left-4 md:top-[18.5vh] md:h-[26.5vh] md:w-[40.5vw]
             "
           >
@@ -324,8 +324,8 @@ export default function AboutStudioCave() {
           <div
             ref={img3FrameRef}
             className="
-              absolute bottom-0 right-3 top-[68px] z-30 w-[49vw] overflow-hidden bg-[#e9e8e3] will-change-[clip-path]
-              md:right-4 md:top-[74px] md:w-[53.5vw] lg:top-[8.5vh] lg:w-[54vw]
+              absolute bottom-0 right-3 top-[74px] z-30 w-[49vw] overflow-hidden bg-[#e9e8e3] will-change-[clip-path]
+              md:right-4 md:top-[84px] md:w-[53.5vw] lg:top-[10vh] lg:w-[54vw]
             "
           >
             <div

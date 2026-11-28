@@ -3,18 +3,14 @@ export interface FeaturedVideoConfig {
   youtubeUrl: string;
   eyebrow: string;
   title: string;
-  filmLabel: string;
-  /** Optional local or remote preview poster override if you want a custom still instead of YouTube's thumbnail. */
-  customPosterSrc?: string;
-  fallbackPosterSrc: string;
+  titleAccent?: string;
 }
 
 export const FEATURED_VIDEO: FeaturedVideoConfig = {
   youtubeUrl: "https://youtu.be/yjK9a7LtwfI?si=n5dY-7ge9oKgdG2A",
   eyebrow: "FEATURED FILM",
   title: "Architecture Experienced In Motion.",
-  filmLabel: "STUDIO CAVE WALKTHROUGH",
-  fallbackPosterSrc: "/images/services/architecture.webp",
+  titleAccent: "In Motion.",
 };
 
 /**
@@ -65,19 +61,4 @@ export function extractYouTubeVideoId(input: string): string | null {
   }
 
   return null;
-}
-
-export function getYouTubePosterCandidates(
-  videoId: string | null,
-  customPosterSrc?: string,
-  fallbackPosterSrc = "/images/services/architecture.webp"
-): string[] {
-  const candidates: string[] = [];
-  if (customPosterSrc) candidates.push(customPosterSrc);
-  if (videoId) {
-    candidates.push(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
-    candidates.push(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`);
-  }
-  candidates.push(fallbackPosterSrc);
-  return candidates;
 }
