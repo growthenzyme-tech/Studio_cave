@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
-import { X } from "lucide-react";
-import { FEATURED_PROJECTS, type ProjectItem } from "@/data/projects";
+import { FEATURED_PROJECTS } from "@/data/projects";
 
 const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
@@ -69,10 +68,6 @@ export default function Projects() {
   const mediaRefs = useRef<Array<HTMLDivElement | null>>([]);
   const imageWrapRefs = useRef<Array<HTMLDivElement | null>>([]);
 
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
-    null
-  );
-
   useEffect(() => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -85,6 +80,19 @@ export default function Projects() {
     const currentReveal = FEATURED_PROJECTS.map((_, idx) => (idx === 0 ? 1 : 0));
     let raf = 0;
     let lastTime = 0;
+
+    const getStackSpan = (
+      upper: HTMLElement,
+      lower: HTMLElement,
+      upperHeight: number
+    ) => {
+      const stepPx = Math.max(
+        0,
+        parseFloat(getComputedStyle(lower).top || "0") -
+          parseFloat(getComputedStyle(upper).top || "0")
+      );
+      return Math.max(1, upperHeight - (stepPx || 16));
+    };
 
     const tick = (now: number) => {
       const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
@@ -112,7 +120,7 @@ export default function Projects() {
         const prevCard = cardRefs.current[idx - 1];
         if (prevCard) {
           const prevRect = prevCard.getBoundingClientRect();
-          const prevSpan = Math.max(1, prevRect.height - 20);
+          const prevSpan = getStackSpan(prevCard, card, prevRect.height);
           const overlapFromPrev = clamp((prevRect.bottom - rect.top) / prevSpan);
           enterFromPrev = smoothstep(clamp((overlapFromPrev - 0.32) / 0.3));
         }
@@ -123,7 +131,7 @@ export default function Projects() {
         const nextCard = cardRefs.current[idx + 1];
         if (nextCard) {
           const nextRect = nextCard.getBoundingClientRect();
-          const overlapSpan = Math.max(1, rect.height - 20);
+          const overlapSpan = getStackSpan(card, nextCard, rect.height);
           targetCover = clamp((rect.bottom - nextRect.top) / overlapSpan);
           exitToNext = 1 - smoothstep(clamp((targetCover - 0.32) / 0.3));
         }
@@ -185,19 +193,6 @@ export default function Projects() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!selectedProject) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setSelectedProject(null);
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedProject]);
-
   return (
     <section
       id="projects"
@@ -205,13 +200,13 @@ export default function Projects() {
       className="relative z-40 w-full scroll-mt-16 overflow-x-clip bg-white font-sans text-[#171815] md:scroll-mt-20"
     >
       {/* Editorial monograph section header matching Services & FeaturedVideo */}
-      <div className="w-full px-4 pb-10 pt-20 sm:px-8 md:px-12 md:pb-12 md:pt-24 lg:px-16 lg:pb-14 lg:pt-28">
-        <div className="flex flex-col gap-5 border-b border-[#171815]/14 pb-8 md:flex-row md:items-end md:justify-between md:gap-10">
+      <div className="w-full px-4 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-20 md:px-12 md:pb-12 md:pt-24 lg:px-16 lg:pb-14 lg:pt-28">
+        <div className="flex flex-col gap-3.5 border-b border-[#171815]/14 pb-6 sm:gap-5 sm:pb-8 md:flex-row md:items-end md:justify-between md:gap-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#151717] md:pb-1.5">
             Projects
           </p>
 
-          <h2 className="ml-auto max-w-2xl text-right text-3xl font-semibold leading-[1.05] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]">
+          <h2 className="ml-auto max-w-2xl text-right text-[1.75rem] font-semibold leading-[1.06] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]">
             Where Vision Meets{" "}
             <span className="text-[#78858A] sm:block">
               Design and Creativity.
@@ -221,10 +216,9 @@ export default function Projects() {
       </div>
 
       {/* Full-Width Stacked Scroll Cards (01 -> 04) */}
-      <div className="relative w-full">
+      <div className="relative w-full [--stack-base:60px] [--stack-step:12px] md:[--stack-base:68px] md:[--stack-step:20px]">
         {FEATURED_PROJECTS.map((project, idx) => {
           const isLast = idx === FEATURED_PROJECTS.length - 1;
-          const stickyTopDesktop = 68 + idx * 20;
 
           return (
             <div
@@ -232,9 +226,13 @@ export default function Projects() {
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
-              style={{ top: `${stickyTopDesktop}px`, zIndex: 10 + idx }}
-              className={`sticky w-full ${isLast ? "mb-0" : "mb-[22svh] sm:mb-[26svh] md:mb-[30svh]"
-                }`}
+              style={{
+                top: `calc(var(--stack-base) + ${idx} * var(--stack-step))`,
+                zIndex: 10 + idx,
+              }}
+              className={`sticky w-full ${
+                isLast ? "mb-0" : "mb-[16svh] sm:mb-[22svh] md:mb-[30svh]"
+              }`}
             >
               <div
                 ref={(el) => {
@@ -244,14 +242,9 @@ export default function Projects() {
                   ...getCardVars(idx === 0 ? 1 : 0),
                   borderColor: "var(--card-border)",
                 }}
-                className="relative h-[68svh] min-h-[430px] w-full origin-top overflow-hidden border-b border-t bg-white will-change-transform sm:h-[72svh] md:h-[78svh] lg:min-h-[600px]"
+                className="relative h-[58svh] min-h-[340px] w-full origin-top overflow-hidden border-b border-t bg-white will-change-transform sm:h-[68svh] sm:min-h-[430px] md:h-[78svh] lg:min-h-[600px]"
               >
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  aria-label={`View ${project.name} project details`}
-                  className="group relative flex h-full w-full cursor-pointer flex-col justify-between p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]/60 sm:px-10 sm:py-8 md:px-14 md:py-10 lg:px-20 lg:py-12"
-                >
+                <article className="group relative flex h-full w-full flex-col justify-between px-5 py-6 text-left sm:px-10 sm:py-8 md:px-14 md:py-10 lg:px-20 lg:py-12">
                   {/* Media layer: visible only when this card is in front; others stay crisp white */}
                   <div
                     ref={(el) => {
@@ -292,25 +285,25 @@ export default function Projects() {
                     </p>
                     <p
                       style={{ color: "var(--card-body)" }}
-                      className="max-w-[34ch] text-[12.5px] font-light leading-[1.58] sm:text-[14px] md:text-[15px]"
+                      className="max-w-[30ch] text-[13px] font-light leading-[1.55] sm:max-w-[34ch] sm:text-[14px] md:text-[15px]"
                     >
                       {project.shortDescription}
                     </p>
                   </div>
 
                   {/* Bottom hero display title row */}
-                  <div className="relative z-10 flex w-full items-end pt-8">
+                  <div className="relative z-10 flex w-full items-end pt-6 sm:pt-8">
                     <h3
                       style={{
                         color: "var(--card-ink)",
                         borderColor: "var(--card-rule)",
                       }}
-                      className="inline-block border-b pb-[0.06em] text-[clamp(3.25rem,9.5vw,10.8rem)] font-light leading-[0.9] tracking-[-0.05em]"
+                      className="inline-block border-b pb-[0.06em] text-[clamp(2.65rem,11vw,10.8rem)] font-light leading-[0.9] tracking-[-0.05em] sm:text-[clamp(3.25rem,9.5vw,10.8rem)]"
                     >
                       {project.name}
                     </h3>
                   </div>
-                </button>
+                </article>
               </div>
             </div>
           );
@@ -318,62 +311,12 @@ export default function Projects() {
       </div>
 
       {/* Supporting closing editorial statement */}
-      <div className="w-full px-4 py-10 sm:px-8 sm:py-12 md:px-12 md:py-14 lg:px-16 lg:py-16">
-        <p className="max-w-xl text-base font-light leading-[1.65] tracking-[-0.01em] text-[#78858A] sm:text-lg md:text-xl">
+      <div className="w-full px-4 py-8 sm:px-8 sm:py-12 md:px-12 md:py-14 lg:px-16 lg:py-16">
+        <p className="max-w-xl text-[15px] font-light leading-[1.65] tracking-[-0.01em] text-[#78858A] sm:text-lg md:text-xl">
           Studio Cave guides every project from spatial concept and architectural
           detailing to disciplined construction and turnkey handover.
         </p>
       </div>
-
-      {/* Full-screen architectural project inspection plate */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedProject.name}
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-[150] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md sm:p-6 md:p-10"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-5xl border border-[#171815]/15 bg-white text-[#171815]"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedProject(null)}
-              aria-label="Close project preview"
-              className="absolute right-3 top-3 z-20 flex h-10 w-10 cursor-pointer items-center justify-center border border-[#171815]/20 bg-white/90 text-[#171815] transition-colors hover:bg-[#171815] hover:text-white sm:right-5 sm:top-5"
-            >
-              <X size={18} strokeWidth={1.5} />
-            </button>
-
-            <div className="relative aspect-[16/9] w-full bg-[#171815]">
-              <Image
-                src={selectedProject.image}
-                alt={selectedProject.imageAlt}
-                fill
-                unoptimized
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                className="object-cover"
-              />
-            </div>
-
-            <div className="flex flex-col gap-3 border-t border-[#171815]/12 p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-2xl">
-                <p className="mb-2 text-[11px] uppercase tracking-[0.22em] text-[#78858A]">
-                  {selectedProject.category}
-                </p>
-                <h3 className="text-3xl font-light tracking-[-0.04em] text-[#171815] sm:text-4xl">
-                  {selectedProject.name}
-                </h3>
-                <p className="mt-2.5 text-sm font-light leading-[1.65] text-[#171815]/75">
-                  {selectedProject.shortDescription}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

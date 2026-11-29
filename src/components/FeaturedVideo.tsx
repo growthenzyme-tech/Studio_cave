@@ -54,14 +54,14 @@ export default function FeaturedVideo() {
       aria-label="Featured Architectural Film"
       className="relative z-40 w-full scroll-mt-16 bg-white text-[#171815] md:scroll-mt-20"
     >
-      <div className="w-full px-4 py-20 sm:px-8 md:px-12 md:py-24 lg:px-16 lg:pb-32 lg:pt-28">
+      <div className="w-full px-4 py-14 sm:px-8 sm:py-20 md:px-12 md:py-24 lg:px-16 lg:pb-32 lg:pt-28">
         {/* Editorial monograph header on white canvas */}
-        <div className="mb-10 flex flex-col gap-5 border-b border-[#171815]/14 pb-8 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
+        <div className="mb-8 flex flex-col gap-3.5 border-b border-[#171815]/14 pb-6 sm:mb-10 sm:gap-5 sm:pb-8 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#151717] md:pb-1.5">
             {FEATURED_VIDEO.eyebrow}
           </p>
 
-          <h2 className="ml-auto max-w-2xl text-right text-3xl font-semibold leading-[1.05] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]">
+          <h2 className="ml-auto max-w-2xl text-right text-[1.75rem] font-semibold leading-[1.06] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]">
             {FEATURED_VIDEO.titleAccent &&
             FEATURED_VIDEO.title.endsWith(FEATURED_VIDEO.titleAccent) ? (
               <>
