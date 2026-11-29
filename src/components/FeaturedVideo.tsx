@@ -56,32 +56,27 @@ export default function FeaturedVideo() {
     >
       <div className="w-full px-4 py-20 sm:px-8 md:px-12 md:py-24 lg:px-16 lg:pb-32 lg:pt-28">
         {/* Editorial monograph header on white canvas */}
-        <div className="mb-10 border-b border-[#171815]/14 pb-8 md:mb-12">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-3 pb-4">
-              <span aria-hidden="true" className="h-px w-8 bg-[#171815]/45" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#151717]">
-                {FEATURED_VIDEO.eyebrow}
-              </p>
-            </div>
+        <div className="mb-10 flex flex-col gap-5 border-b border-[#171815]/14 pb-8 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#151717] md:pb-1.5">
+            {FEATURED_VIDEO.eyebrow}
+          </p>
 
-            <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]">
-              {FEATURED_VIDEO.titleAccent &&
-              FEATURED_VIDEO.title.endsWith(FEATURED_VIDEO.titleAccent) ? (
-                <>
-                  {FEATURED_VIDEO.title.slice(
-                    0,
-                    -FEATURED_VIDEO.titleAccent.length
-                  )}
-                  <span className="text-[#78858A]">
-                    {FEATURED_VIDEO.titleAccent}
-                  </span>
-                </>
-              ) : (
-                FEATURED_VIDEO.title
-              )}
-            </h2>
-          </div>
+          <h2 className="ml-auto max-w-2xl text-right text-3xl font-semibold leading-[1.05] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]">
+            {FEATURED_VIDEO.titleAccent &&
+            FEATURED_VIDEO.title.endsWith(FEATURED_VIDEO.titleAccent) ? (
+              <>
+                {FEATURED_VIDEO.title.slice(
+                  0,
+                  -FEATURED_VIDEO.titleAccent.length
+                )}
+                <span className="text-[#78858A] sm:block">
+                  {FEATURED_VIDEO.titleAccent}
+                </span>
+              </>
+            ) : (
+              FEATURED_VIDEO.title
+            )}
+          </h2>
         </div>
 
         {/* Clean borderless responsive 16:9 YouTube embed */}

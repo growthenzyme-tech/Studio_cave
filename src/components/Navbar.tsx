@@ -42,8 +42,8 @@ const SECTION_NAV_STYLES: Record<
   },
   projects: {
     header:
-      "border-b border-white/12 bg-black/90 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
-    drawer: "bg-black/95",
+      "border-b border-[#171815]/10 bg-white/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
+    drawer: "bg-white/95",
   },
 };
 
@@ -125,8 +125,7 @@ export default function Navbar() {
     menuOpen && sectionTheme === "hero-top" ? "hero" : sectionTheme;
   const activeStyle = SECTION_NAV_STYLES[activeTheme];
   const isCompact = activeTheme !== "hero-top" || menuOpen;
-  const isDarkTheme =
-    activeTheme === "services" || activeTheme === "projects";
+  const isDarkTheme = activeTheme === "services";
 
   return (
     <header

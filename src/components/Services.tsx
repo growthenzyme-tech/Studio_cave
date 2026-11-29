@@ -2,24 +2,16 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Armchair, Building2, Compass, KeyRound } from "lucide-react";
 import { SERVICE_CATEGORIES } from "@/data/services";
-
-const SERVICE_ICONS = {
-  architecture: Compass,
-  "interior-design": Armchair,
-  "project-construction": Building2,
-  "turnkey-solutions": KeyRound,
-} as const;
 
 /**
  * Luxury sharp-rectangular expanding gallery showcase styled in Hero's
  * sky-mist, warm limestone, apricot horizon, and deep charcoal palette.
  *
  * One active architectural discipline expands horizontally across crisp
- * square edges with 4K photography, frosted obsidian icon framing, muted
- * champagne-gold hairlines, and an inline Explore More / Show Less drawer,
- * while inactive panels rest as vertical labeled gallery slices.
+ * square edges with 4K photography, muted champagne-gold hairlines, and an
+ * inline Show More / Show Less drawer, while inactive panels rest as
+ * vertical labeled gallery slices.
  */
 export default function Services() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -46,20 +38,15 @@ export default function Services() {
     >
       <div className="w-full px-4 pb-14 pt-20 sm:px-8 md:px-12 md:pb-20 md:pt-24 lg:px-16 lg:pb-24 lg:pt-28">
         {/* Editorial monograph section header */}
-        <div className="mb-10 border-b border-white/15 pb-8 md:mb-12">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-3 pb-4">
-              <span aria-hidden="true" className="h-px w-8 bg-white/45" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#f5f3ee]/85">
-                OUR SERVICES
-              </p>
-            </div>
+        <div className="mb-10 flex flex-col gap-5 border-b border-white/15 pb-8 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#f5f3ee]/85 md:pb-1.5">
+            OUR SERVICES
+          </p>
 
-            <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl lg:text-[3.35rem]">
-              Spaces Designed{" "}
-              <span className="text-[#8a9499]">With Purpose.</span>
-            </h2>
-          </div>
+          <h2 className="ml-auto max-w-2xl text-right text-3xl font-bold leading-[1.05] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl lg:text-[3.35rem]">
+            Spaces Designed{" "}
+            <span className="text-[#8a9499] sm:block">With Purpose.</span>
+          </h2>
         </div>
 
         {/* Sharp rectangular expanding gallery on md+, vertical strips on mobile */}
@@ -67,9 +54,6 @@ export default function Services() {
           {SERVICE_CATEGORIES.map((service, idx) => {
             const isActive = activeIndex === idx;
             const isSubOpen = isActive && expandedSubSlug === service.slug;
-            const IconComponent =
-              SERVICE_ICONS[service.slug as keyof typeof SERVICE_ICONS] ??
-              Compass;
 
             const activeSub =
               isSubOpen && previewSubIdx !== null
@@ -90,7 +74,7 @@ export default function Services() {
                 }}
                 className={`group relative overflow-hidden rounded-none border transition-[flex,width,height,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
                   ? "min-h-[450px] flex-1 border-white/20 bg-[#171815] shadow-[0_32px_72px_-28px_rgba(0,0,0,0.85)] md:min-h-[600px] md:min-w-0 md:flex-[1_1_auto] lg:min-h-[660px]"
-                  : "h-[84px] w-full cursor-pointer border-white/16 bg-[#171815] shadow-[0_14px_34px_-22px_rgba(0,0,0,0.65)] hover:border-[#e2c99b]/65 hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.85)] md:h-auto md:min-h-[600px] md:w-[78px] md:flex-[0_0_78px] lg:min-h-[660px] lg:w-[96px] lg:flex-[0_0_96px]"
+                  : "h-[84px] w-full cursor-pointer border-white/16 bg-[#171815] shadow-[0_14px_34px_-22px_rgba(0,0,0,0.65)] hover:border-[#e2c99b]/65 hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.85)] md:h-auto md:min-h-[600px] md:w-[84px] md:flex-[0_0_84px] lg:min-h-[660px] lg:w-[104px] lg:flex-[0_0_104px]"
                   }`}
               >
                 {/* Full-bleed 4K architectural photograph inside sharp rectangular frame */}
@@ -124,7 +108,7 @@ export default function Services() {
                     }`}
                 />
 
-                {/* COLLAPSED GALLERY SLICE OVERLAY (vertical discipline title + frosted square emblem) */}
+                {/* COLLAPSED GALLERY SLICE OVERLAY (vertical discipline title on desktop, horizontal title on mobile) */}
                 {!isActive && (
                   <button
                     type="button"
@@ -133,26 +117,27 @@ export default function Services() {
                       selectCard(idx, service.slug);
                     }}
                     aria-label={`Select ${service.title}`}
-                    className="relative z-10 flex h-full w-full cursor-pointer items-center justify-between px-5 md:flex-col md:justify-end md:gap-5 md:px-0 md:pb-7"
+                    className="relative z-10 flex h-full w-full cursor-pointer items-center justify-start px-5 md:flex-col md:justify-end md:px-0 md:pb-8"
                   >
                     <span className="hidden items-center gap-3 md:flex md:flex-col">
-                      <span className="[writing-mode:vertical-rl] rotate-180 text-xs font-semibold uppercase tracking-[0.24em] text-[#f5f3ee]/88 transition-colors duration-300 group-hover:text-[#e2c99b] lg:text-[13px]">
+                      <span className="whitespace-nowrap [writing-mode:vertical-rl] rotate-180 text-lg font-bold uppercase tracking-[0.16em] text-[#f5f3ee]/88 transition-colors duration-300 group-hover:text-[#e2c99b] lg:text-xl xl:text-[22px]">
                         {service.title}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="h-5 w-px bg-[#e2c99b]/60 transition-all duration-300 group-hover:h-8 group-hover:bg-[#e2c99b]"
+                        className="h-5 w-px bg-[#e2c99b]/70 transition-all duration-300 group-hover:h-8 group-hover:bg-[#e2c99b]"
                       />
                     </span>
 
-                    <div className="flex items-center gap-3.5 md:justify-center">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-[#f5f3ee]/35 bg-[#171815]/48 text-[#e2c99b] backdrop-blur-md transition-all duration-300 group-hover:border-[#e2c99b] group-hover:bg-[#171815]/75 group-hover:text-[#f5f3ee]">
-                        <IconComponent size={18} strokeWidth={1.65} />
-                      </span>
-                      <span className="text-lg font-bold uppercase tracking-[0.06em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-xl md:hidden">
+                    <span className="flex items-center gap-3 md:hidden">
+                      <span
+                        aria-hidden="true"
+                        className="h-px w-4 bg-[#e2c99b]/70 transition-all duration-300 group-hover:w-6 group-hover:bg-[#e2c99b]"
+                      />
+                      <span className="text-xl font-bold uppercase tracking-[0.06em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-2xl">
                         {service.title}
                       </span>
-                    </div>
+                    </span>
                   </button>
                 )}
 
@@ -160,24 +145,18 @@ export default function Services() {
                 {isActive && (
                   <div className="relative z-10 flex h-full w-full flex-col justify-end p-5 sm:p-7 lg:p-10">
                     <div className="w-full pt-8">
-                      {/* Header bar: Frosted Obsidian Emblem + Title/Description + Explore More/Show Less */}
+                      {/* Header bar: Title/Description + Show More/Show Less */}
                       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-                        <div className="flex items-start gap-4 sm:gap-5">
-                          <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-[#e2c99b]/45 bg-[#171815]/58 text-[#e2c99b] backdrop-blur-md sm:h-12 sm:w-12">
-                            <IconComponent size={20} strokeWidth={1.65} />
-                          </span>
-
-                          <div className="min-w-0 max-w-2xl">
-                            <h3 className="text-[1.9rem] font-bold uppercase leading-[1.02] tracking-[-0.03em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-4xl md:font-semibold md:text-[#f5f3ee] md:drop-shadow-none lg:text-[2.75rem] xl:text-[3.15rem]">
-                              {service.title}
-                            </h3>
-                            <p
-                              className={`mt-2.5 text-sm leading-[1.64] text-[#f5f3ee]/86 sm:text-[15px] ${isSubOpen ? "" : "line-clamp-2"
-                                }`}
-                            >
-                              {service.description}
-                            </p>
-                          </div>
+                        <div className="min-w-0 max-w-2xl">
+                          <h3 className="text-[1.9rem] font-bold uppercase leading-[1.02] tracking-[-0.03em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-4xl md:text-[#f5f3ee] md:drop-shadow-none lg:text-[2.75rem] xl:text-[3.15rem]">
+                            {service.title}
+                          </h3>
+                          <p
+                            className={`mt-2.5 text-sm leading-[1.64] text-[#f5f3ee]/86 sm:text-[15px] ${isSubOpen ? "" : "line-clamp-2"
+                              }`}
+                          >
+                            {service.description}
+                          </p>
                         </div>
 
                         <button
@@ -200,7 +179,7 @@ export default function Services() {
                             />
                           )}
                           <span className="relative z-10">
-                            {isSubOpen ? "Show Less" : "Explore More"}
+                            {isSubOpen ? "Show Less" : "Show More"}
                           </span>
                         </button>
                       </div>
