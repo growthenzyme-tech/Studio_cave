@@ -42,22 +42,22 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative z-40 w-full scroll-mt-16 bg-transparent text-[#171815] md:scroll-mt-20"
+      className="relative z-40 w-full scroll-mt-16 bg-black text-[#f5f3ee] md:scroll-mt-20"
     >
       <div className="w-full px-4 pb-14 pt-20 sm:px-8 md:px-12 md:pb-20 md:pt-24 lg:px-16 lg:pb-24 lg:pt-28">
         {/* Editorial monograph section header */}
-        <div className="mb-10 border-b border-[#171815]/14 pb-8 md:mb-12">
+        <div className="mb-10 border-b border-white/15 pb-8 md:mb-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 pb-4">
-              <span aria-hidden="true" className="h-px w-8 bg-[#171815]/45" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#151717]">
+              <span aria-hidden="true" className="h-px w-8 bg-white/45" />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#f5f3ee]/85">
                 OUR SERVICES
               </p>
             </div>
 
-            <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]">
+            <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl lg:text-[3.35rem]">
               Spaces Designed{" "}
-              <span className="text-[#151717]">With Purpose.</span>
+              <span className="text-[#8a9499]">With Purpose.</span>
             </h2>
           </div>
         </div>
@@ -89,8 +89,8 @@ export default function Services() {
                   if (isSubOpen) setPreviewSubIdx(null);
                 }}
                 className={`group relative overflow-hidden rounded-none border transition-[flex,width,height,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
-                  ? "min-h-[450px] flex-1 border-[#171815]/22 bg-[#b6d0e6] shadow-[0_32px_72px_-28px_rgba(23,24,21,0.34)] md:min-h-[600px] md:min-w-0 md:flex-[1_1_auto] lg:min-h-[660px]"
-                  : "h-[84px] w-full cursor-pointer border-[#171815]/16 bg-[#b6d0e6] shadow-[0_14px_34px_-22px_rgba(23,24,21,0.22)] hover:border-[#947b52]/65 hover:shadow-[0_22px_48px_-20px_rgba(23,24,21,0.3)] md:h-auto md:min-h-[600px] md:w-[78px] md:flex-[0_0_78px] lg:min-h-[660px] lg:w-[96px] lg:flex-[0_0_96px]"
+                  ? "min-h-[450px] flex-1 border-white/20 bg-[#171815] shadow-[0_32px_72px_-28px_rgba(0,0,0,0.85)] md:min-h-[600px] md:min-w-0 md:flex-[1_1_auto] lg:min-h-[660px]"
+                  : "h-[84px] w-full cursor-pointer border-white/16 bg-[#171815] shadow-[0_14px_34px_-22px_rgba(0,0,0,0.65)] hover:border-[#e2c99b]/65 hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.85)] md:h-auto md:min-h-[600px] md:w-[78px] md:flex-[0_0_78px] lg:min-h-[660px] lg:w-[96px] lg:flex-[0_0_96px]"
                   }`}
               >
                 {/* Full-bleed 4K architectural photograph inside sharp rectangular frame */}
@@ -158,18 +158,7 @@ export default function Services() {
 
                 {/* ACTIVE EXPANDED MONOGRAPH CONTENT */}
                 {isActive && (
-                  <div className="relative z-10 flex h-full w-full flex-col justify-between p-5 sm:p-7 lg:p-10">
-                    {/* Subtle top-left discipline category hairline */}
-                    <div className="flex items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="h-px w-8 bg-[#e2c99b]/85"
-                      />
-                      <span className="text-[10.5px] font-bold uppercase tracking-[0.26em] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)] md:font-semibold md:text-[#f5f3ee]/88 md:drop-shadow-none">
-                        {service.introLabel}
-                      </span>
-                    </div>
-
+                  <div className="relative z-10 flex h-full w-full flex-col justify-end p-5 sm:p-7 lg:p-10">
                     <div className="w-full pt-8">
                       {/* Header bar: Frosted Obsidian Emblem + Title/Description + Explore More/Show Less */}
                       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">

@@ -52,10 +52,10 @@ export default function FeaturedVideo() {
       ref={sectionRef}
       id="featured-film"
       aria-label="Featured Architectural Film"
-      className="relative z-40 w-full scroll-mt-16 bg-transparent text-[#171815] md:scroll-mt-20"
+      className="relative z-40 w-full scroll-mt-16 bg-white text-[#171815] md:scroll-mt-20"
     >
-      <div className="w-full px-4 pb-20 pt-10 sm:px-8 md:px-12 md:pb-28 md:pt-12 lg:px-16 lg:pb-36 lg:pt-14">
-        {/* Editorial monograph header matching Hero & Services light palette */}
+      <div className="w-full px-4 py-20 sm:px-8 md:px-12 md:py-24 lg:px-16 lg:pb-32 lg:pt-28">
+        {/* Editorial monograph header on white canvas */}
         <div className="mb-10 border-b border-[#171815]/14 pb-8 md:mb-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 pb-4">
@@ -73,7 +73,7 @@ export default function FeaturedVideo() {
                     0,
                     -FEATURED_VIDEO.titleAccent.length
                   )}
-                  <span className="text-[#151717]">
+                  <span className="text-[#78858A]">
                     {FEATURED_VIDEO.titleAccent}
                   </span>
                 </>

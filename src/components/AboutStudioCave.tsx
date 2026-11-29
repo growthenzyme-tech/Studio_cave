@@ -231,11 +231,7 @@ export default function AboutStudioCave() {
         {/* Compositor-pinned 100svh stage — zero vertical JS scroll shake on mobile */}
         <div
           ref={stickyCanvasRef}
-          className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#dbe4ee] will-change-[opacity] md:min-h-[620px]"
-          style={{
-            background:
-              "radial-gradient(ellipse 54% 44% at 6% 62%, rgba(255,176,130,0.42) 0%, rgba(255,200,165,0.18) 42%, transparent 72%), linear-gradient(180deg, #b6d0e6 0%, #dbe4ee 46%, #e9e8e3 84%, #e9e8e3 100%)",
-          }}
+          className="sticky top-0 h-[100svh] w-full overflow-hidden bg-white will-change-[opacity] md:min-h-[620px]"
         >
           {/* CENTRAL CLIPPED TEXT REVEAL AREA */}
           <div
@@ -262,7 +258,7 @@ export default function AboutStudioCave() {
                   Studio Cave is an architecture, interior design, construction,
                   and turnkey-solutions practice{" "}
                 </span>
-                <span className="text-[#151717]">
+                <span className="text-[#78858A]">
                   guided by aesthetics, functionality, context, and disciplined
                   execution from concept to final handover.
                 </span>

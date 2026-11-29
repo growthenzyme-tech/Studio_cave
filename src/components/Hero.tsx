@@ -486,7 +486,7 @@ const windowIn = ease(
     <span className="font-semibold text-[#252923]">
       Transforming ideas into exceptional spaces
     </span>{" "}
-    <span className="font-medium text-[#151717]">
+    <span className="font-medium text-[#78858A]">
       through architecture, interior design, construction and turnkey solutions.
     </span>
   </p>

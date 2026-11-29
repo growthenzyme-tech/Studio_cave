@@ -7,7 +7,7 @@ export interface FeaturedVideoConfig {
 }
 
 export const FEATURED_VIDEO: FeaturedVideoConfig = {
-  youtubeUrl: "https://youtu.be/yjK9a7LtwfI?si=n5dY-7ge9oKgdG2A",
+  youtubeUrl: "https://youtu.be/xkvjBSUiRIE?si=744sDLnwKHTn9O8l",
   eyebrow: "FEATURED FILM",
   title: "Architecture Experienced In Motion.",
   titleAccent: "In Motion.",

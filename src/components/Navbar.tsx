@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
-type SectionTheme = "hero-top" | "hero" | "about" | "services" | "featured-film";
+type SectionTheme =
+  | "hero-top"
+  | "hero"
+  | "about"
+  | "services"
+  | "featured-film"
+  | "projects";
 
 const SECTION_NAV_STYLES: Record<
   SectionTheme,
@@ -21,18 +27,23 @@ const SECTION_NAV_STYLES: Record<
   },
   about: {
     header:
-      "border-b border-[#171815]/10 bg-[#e9e8e3]/88 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.22)] backdrop-blur-md",
-    drawer: "bg-[#e9e8e3]/95",
+      "border-b border-[#171815]/10 bg-white/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
+    drawer: "bg-white/95",
   },
   services: {
     header:
-      "border-b border-[#171815]/10 bg-[#dbe4ee]/88 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.22)] backdrop-blur-md",
-    drawer: "bg-[#dbe4ee]/95",
+      "border-b border-white/12 bg-black/90 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
+    drawer: "bg-black/95",
   },
   "featured-film": {
     header:
-      "border-b border-[#171815]/10 bg-[#f1ded0]/88 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.22)] backdrop-blur-md",
-    drawer: "bg-[#f1ded0]/95",
+      "border-b border-[#171815]/10 bg-white/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
+    drawer: "bg-white/95",
+  },
+  projects: {
+    header:
+      "border-b border-white/12 bg-black/90 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
+    drawer: "bg-black/95",
   },
 };
 
@@ -48,6 +59,11 @@ export default function Navbar() {
       if (scrollY <= 24) return "hero-top";
 
       const probeY = 72;
+      const projectsEl = document.getElementById("projects");
+      if (projectsEl && projectsEl.getBoundingClientRect().top <= probeY) {
+        return "projects";
+      }
+
       const featuredEl = document.getElementById("featured-film");
       if (featuredEl && featuredEl.getBoundingClientRect().top <= probeY) {
         return "featured-film";
@@ -109,6 +125,8 @@ export default function Navbar() {
     menuOpen && sectionTheme === "hero-top" ? "hero" : sectionTheme;
   const activeStyle = SECTION_NAV_STYLES[activeTheme];
   const isCompact = activeTheme !== "hero-top" || menuOpen;
+  const isDarkTheme =
+    activeTheme === "services" || activeTheme === "projects";
 
   return (
     <header
@@ -123,13 +141,17 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={closeMenu}
-          className="text-2xl font-semibold tracking-tight text-[#171815]"
+          className={`text-2xl font-semibold tracking-tight transition-colors duration-300 ${isDarkTheme ? "text-white" : "text-[#171815]"
+            }`}
         >
           STUDIO CAVE
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="hidden items-center gap-8 text-sm text-[#171815] md:flex">
+        <nav
+          className={`hidden items-center gap-8 text-sm transition-colors duration-300 md:flex ${isDarkTheme ? "text-[#f5f3ee]" : "text-[#171815]"
+            }`}
+        >
           {links.map((link) => (
             <Link
               key={link.label}
@@ -144,9 +166,12 @@ export default function Navbar() {
         {/* DESKTOP BUTTON */}
         <Link
           href="#contact"
-          className="hidden items-center gap-2 rounded-full bg-[#171815] px-5 py-3 text-sm text-white transition hover:bg-[#45483d] md:flex"
+          className={`hidden items-center gap-2 rounded-full px-5 py-3 text-sm transition md:flex ${isDarkTheme
+            ? "bg-white text-[#171815] hover:bg-[#e9e8e3]"
+            : "bg-[#171815] text-white hover:bg-[#45483d]"
+            }`}
         >
-          Sign in
+          Get in
           <ArrowUpRight size={16} />
         </Link>
 
@@ -156,7 +181,8 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="flex items-center justify-center text-[#171815] md:hidden"
+          className={`flex items-center justify-center transition-colors duration-300 md:hidden ${isDarkTheme ? "text-white" : "text-[#171815]"
+            }`}
         >
           {menuOpen ? <X size={27} /> : <Menu size={27} />}
         </button>
@@ -164,13 +190,11 @@ export default function Navbar() {
 
       {/* MOBILE MENU */}
       <div
-        className={`absolute left-0 right-0 top-full overflow-hidden backdrop-blur-xl transition-all duration-300 md:hidden ${
-          activeStyle.drawer
-        } ${
-          menuOpen
+        className={`absolute left-0 right-0 top-full overflow-hidden backdrop-blur-xl transition-all duration-300 md:hidden ${activeStyle.drawer
+          } ${menuOpen
             ? "max-h-[400px] opacity-100"
             : "max-h-0 opacity-0 pointer-events-none"
-        }`}
+          }`}
       >
         <nav className="flex flex-col px-6 pb-6 pt-2">
           {links.map((link) => (
@@ -178,7 +202,10 @@ export default function Navbar() {
               key={link.label}
               href={link.href}
               onClick={closeMenu}
-              className="border-b border-[#171815]/10 py-4 text-base font-medium text-[#171815]"
+              className={`border-b py-4 text-base font-medium ${isDarkTheme
+                ? "border-white/12 text-white"
+                : "border-[#171815]/10 text-[#171815]"
+                }`}
             >
               {link.label}
             </Link>
@@ -187,9 +214,12 @@ export default function Navbar() {
           <Link
             href="#contact"
             onClick={closeMenu}
-            className="mt-5 flex w-fit items-center gap-2 rounded-full bg-[#171815] px-5 py-3 text-sm text-white"
+            className={`mt-5 flex w-fit items-center gap-2 rounded-full px-5 py-3 text-sm ${isDarkTheme
+              ? "bg-white text-[#171815]"
+              : "bg-[#171815] text-white"
+              }`}
           >
-            Sign in
+            Get in
             <ArrowUpRight size={16} />
           </Link>
         </nav>
