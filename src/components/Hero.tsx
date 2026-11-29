@@ -482,11 +482,14 @@ const windowIn = ease(
     }}
   >
 <div className="hero-support-reveal">
-  <p className="mx-auto mt-5 max-w-3xl text-[14px] font-medium leading-6 sm:text-base md:mt-9 md:text-xl md:leading-8">
-    <span className="font-semibold text-[#252923]">
+  <p
+    style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+    className="mx-auto mt-5 max-w-3xl text-[1.25rem] font-medium leading-[32px] md:mt-9"
+  >
+    <span className="text-[#252923]">
       Transforming ideas into exceptional spaces
     </span>{" "}
-    <span className="font-medium text-[#78858A]">
+    <span className="text-[#78858A]">
       through architecture, interior design, construction and turnkey solutions.
     </span>
   </p>

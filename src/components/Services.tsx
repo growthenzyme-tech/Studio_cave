@@ -152,7 +152,8 @@ export default function Services() {
                             {service.title}
                           </h3>
                           <p
-                            className={`mt-2.5 text-sm leading-[1.64] text-[#f5f3ee]/86 sm:text-[15px] ${isSubOpen ? "" : "line-clamp-2"
+                            style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+                            className={`mt-2.5 text-[1.25rem] font-medium leading-[32px] text-[#f5f3ee]/86 ${isSubOpen ? "" : "line-clamp-2"
                               }`}
                           >
                             {service.description}

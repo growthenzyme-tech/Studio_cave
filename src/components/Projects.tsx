@@ -284,8 +284,11 @@ export default function Projects() {
                       {project.category}
                     </p>
                     <p
-                      style={{ color: "var(--card-body)" }}
-                      className="max-w-[30ch] text-[13px] font-light leading-[1.55] sm:max-w-[34ch] sm:text-[14px] md:text-[15px]"
+                      style={{
+                        color: "var(--card-body)",
+                        fontFamily: "Arial, Helvetica, sans-serif",
+                      }}
+                      className="max-w-[38ch] text-[1.25rem] font-medium leading-[32px]"
                     >
                       {project.shortDescription}
                     </p>
@@ -312,9 +315,17 @@ export default function Projects() {
 
       {/* Supporting closing editorial statement */}
       <div className="w-full px-4 py-8 sm:px-8 sm:py-12 md:px-12 md:py-14 lg:px-16 lg:py-16">
-        <p className="max-w-xl text-[15px] font-light leading-[1.65] tracking-[-0.01em] text-[#78858A] sm:text-lg md:text-xl">
-          Studio Cave guides every project from spatial concept and architectural
-          detailing to disciplined construction and turnkey handover.
+        <p
+          style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+          className="max-w-2xl text-[1.25rem] font-medium leading-[32px]"
+        >
+          <span className="text-black">
+            Studio Cave guides every project from spatial concept and
+            architectural detailing{" "}
+          </span>
+          <span className="text-[#78858A]">
+            to disciplined construction and turnkey handover.
+          </span>
         </p>
       </div>
     </section>

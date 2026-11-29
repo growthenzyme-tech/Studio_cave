@@ -249,11 +249,17 @@ export default function AboutStudioCave() {
               className="w-full max-w-[460px] will-change-transform motion-reduce:transform-none"
               style={{ transform: "translate3d(460px, 0, 0)" }}
             >
-              <h2 className="mb-2.5 text-xl font-bold uppercase leading-[1.02] tracking-[-0.03em] text-[#171815] sm:mb-4 sm:text-3xl md:text-4xl lg:text-[2.6rem] xl:text-[2.9rem]">
+              <h2
+                style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+                className="mb-2.5 text-[2rem] font-bold uppercase leading-[1.05] tracking-[-0.04em] text-[#171815] sm:mb-4 sm:text-[2.65rem] md:text-[3.35rem] md:leading-[56.28px] md:tracking-[-2.144px]"
+              >
                 ABOUT US
               </h2>
 
-              <p className="mx-auto text-[13px] font-semibold leading-[1.42] tracking-[-0.02em] sm:text-lg md:text-[1.22rem] lg:text-[1.42rem] xl:text-[1.58rem]">
+              <p
+                style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+                className="mx-auto text-[1.25rem] font-medium leading-[32px]"
+              >
                 <span className="text-[#171815]">
                   Studio Cave is an architecture, interior design, construction,
                   and turnkey-solutions practice{" "}
