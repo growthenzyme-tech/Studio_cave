@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { SERVICE_CATEGORIES } from "@/data/services";
 
@@ -17,6 +17,34 @@ export default function Services() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [expandedSubSlug, setExpandedSubSlug] = useState<string | null>(null);
   const [previewSubIdx, setPreviewSubIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    const setServiceFromHash = (hash: string) => {
+      const slug = hash.slice(1).replace(/^service-/, "");
+      const idx = SERVICE_CATEGORIES.findIndex((service) => service.slug === slug);
+      if (idx < 0) return;
+
+      setActiveIndex(idx);
+      setExpandedSubSlug(null);
+      setPreviewSubIdx(null);
+    };
+    const syncServiceFromHash = () => setServiceFromHash(window.location.hash);
+    const onServiceLinkClick = (event: MouseEvent) => {
+      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
+        'a[href*="#service-"]'
+      );
+      if (!link) return;
+      setServiceFromHash(new URL(link.href, window.location.href).hash);
+    };
+
+    syncServiceFromHash();
+    window.addEventListener("hashchange", syncServiceFromHash);
+    document.addEventListener("click", onServiceLinkClick);
+    return () => {
+      window.removeEventListener("hashchange", syncServiceFromHash);
+      document.removeEventListener("click", onServiceLinkClick);
+    };
+  }, []);
 
   const selectCard = (idx: number, slug: string) => {
     setActiveIndex(idx);
@@ -66,16 +94,16 @@ export default function Services() {
               <article
                 key={service.slug}
                 id={`service-${service.slug}`}
+                className={`scroll-mt-20 group relative overflow-hidden rounded-none border transition-[flex,width,height,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
+                  ? "min-h-[450px] flex-1 border-white/20 bg-[#171815] shadow-[0_32px_72px_-28px_rgba(0,0,0,0.85)] md:min-h-[600px] md:min-w-0 md:flex-[1_1_auto] lg:min-h-[660px]"
+                  : "h-[84px] w-full cursor-pointer border-white/16 bg-[#171815] shadow-[0_14px_34px_-22px_rgba(0,0,0,0.65)] hover:border-[#e2c99b]/65 hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.85)] md:h-auto md:min-h-[600px] md:w-[84px] md:flex-[0_0_84px] lg:min-h-[660px] lg:w-[104px] lg:flex-[0_0_104px]"
+                  }`}
                 onClick={() => {
                   if (!isActive) selectCard(idx, service.slug);
                 }}
                 onMouseLeave={() => {
                   if (isSubOpen) setPreviewSubIdx(null);
                 }}
-                className={`group relative overflow-hidden rounded-none border transition-[flex,width,height,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
-                  ? "min-h-[450px] flex-1 border-white/20 bg-[#171815] shadow-[0_32px_72px_-28px_rgba(0,0,0,0.85)] md:min-h-[600px] md:min-w-0 md:flex-[1_1_auto] lg:min-h-[660px]"
-                  : "h-[84px] w-full cursor-pointer border-white/16 bg-[#171815] shadow-[0_14px_34px_-22px_rgba(0,0,0,0.65)] hover:border-[#e2c99b]/65 hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.85)] md:h-auto md:min-h-[600px] md:w-[84px] md:flex-[0_0_84px] lg:min-h-[660px] lg:w-[104px] lg:flex-[0_0_104px]"
-                  }`}
               >
                 {/* Full-bleed 4K architectural photograph inside sharp rectangular frame */}
                 <Image

@@ -316,10 +316,9 @@ const windowIn = ease(
 
   return (
     // tall wrapper = scroll distance for the animation
-    <div ref={wrapRef} className="relative h-[400vh] md:h-[550vh]">
+    <div ref={wrapRef} id="home" className="relative h-[400vh] md:h-[550vh]">
       <section
         ref={sectionRef}
-        id="home"
         className="sticky top-0 h-screen w-full overflow-hidden bg-[#e9e8e3] text-[#171815]"
       >
         <style>{`

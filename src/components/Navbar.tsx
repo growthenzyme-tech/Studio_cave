@@ -16,7 +16,8 @@ type SectionTheme =
   | "faq-dark"
   | "faq-light"
   | "contact"
-  | "footer";
+  | "footer"
+  | "blog";
 
 const SECTION_NAV_STYLES: Record<
   SectionTheme,
@@ -76,6 +77,11 @@ const SECTION_NAV_STYLES: Record<
       "border-b border-white/12 bg-[#111111]/92 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
     drawer: "bg-[#111111]/95",
   },
+  blog: {
+    header:
+      "border-b border-[#171815]/10 bg-[#f5f4f0]/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-[#f5f4f0]/98",
+  },
 };
 
 export default function Navbar() {
@@ -88,6 +94,7 @@ export default function Navbar() {
     let lastScrollY = window.scrollY;
 
     const resolveSectionTheme = (scrollY: number): SectionTheme => {
+      if (pathname.startsWith("/blog")) return "blog";
       if (scrollY <= 24) return "hero-top";
 
       const probeY = 72;
@@ -165,7 +172,7 @@ export default function Navbar() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
     };
-  }, []);
+  }, [pathname]);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -271,7 +278,7 @@ export default function Navbar() {
           ))}
 
           <Link
-            href="#contact"
+            href={`${homePath}#contact`}
             onClick={closeMenu}
             className={`mt-5 flex w-fit items-center gap-2 rounded-full px-5 py-3 text-sm ${isDarkTheme
               ? "bg-white text-[#171815]"

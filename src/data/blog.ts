@@ -3,10 +3,12 @@ export type BlogArticle = {
   title: string;
   description: string;
   category: string;
+  author: string;
   publishedAt: string;
   image: string;
   imageAlt: string;
   readTime: string;
+  contentImages: { afterSection: number; src: string; alt: string; caption: string }[];
   keywords: string[];
   intro: string;
   sections: { heading: string; paragraphs: string[] }[];
@@ -19,10 +21,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description:
       "See how a thoughtful architecture design process turns your brief, site and budget into a practical, distinctive home or commercial space.",
     category: "Architecture & Planning",
+    author: "Studio Cave Editorial Team",
     publishedAt: "2026-11-24",
     image: "/images/about-architecture-4k.webp",
     imageAlt: "Contemporary residential architecture with clean lines and considered materials",
     readTime: "6 min read",
+    contentImages: [
+      { afterSection: 0, src: "/images/services/arch-concept.webp", alt: "Early architectural concept development for a residential project", caption: "A clear concept translates the project brief into a direction the client and design team can evaluate." },
+      { afterSection: 1, src: "/images/services/arch-planning.webp", alt: "Architectural planning drawing prepared before construction", caption: "Coordinated plans help resolve layout and technical decisions before work begins on site." },
+    ],
     keywords: ["architectural design", "architecture planning", "residential architecture"],
     intro:
       "A successful building begins long before the first drawing. The strongest architecture responds to the way you live, the character of the site and the realities of construction. A clear design process brings those decisions together early, so the finished space feels considered and works in everyday life.",
@@ -47,10 +54,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description:
       "Discover how interior space planning improves movement, storage, daylight and comfort before materials and furniture are selected.",
     category: "Interior Design",
+    author: "Studio Cave Editorial Team",
     publishedAt: "2026-11-17",
     image: "/images/service/space planning.jpg",
     imageAlt: "Interior space planning for a calm and functional contemporary room",
     readTime: "5 min read",
+    contentImages: [
+      { afterSection: 0, src: "/images/services/space-planning-4k.webp", alt: "Space planning for a functional contemporary interior", caption: "A considered room layout makes circulation, furniture and everyday routines work together." },
+      { afterSection: 1, src: "/images/services/residential-interior-4k.webp", alt: "Residential interior design with balanced light and materials", caption: "Daylight and material choices become easier to coordinate once the plan is resolved." },
+    ],
     keywords: ["interior design", "space planning", "residential interior design"],
     intro:
       "Beautiful finishes matter, but the best interior design starts with how a room feels to move through. Space planning gives every activity, route and piece of furniture a place before the palette is chosen.",
@@ -75,10 +87,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description:
       "Learn how construction planning, clear drawings and early coordination can reduce rework and keep a building project on track.",
     category: "Construction & Project Management",
+    author: "Studio Cave Editorial Team",
     publishedAt: "2026-11-10",
     image: "/images/service/construction.jpg",
     imageAlt: "Residential construction work being carefully coordinated on site",
     readTime: "7 min read",
+    contentImages: [
+      { afterSection: 0, src: "/images/services/construction-planning-4k.webp", alt: "Construction plans and project information coordinated before site work", caption: "Clear construction information gives contractors a shared basis for pricing and delivery." },
+      { afterSection: 1, src: "/images/services/project-coordination-4k.webp", alt: "Project team coordinating construction activities", caption: "Early coordination helps the project team resolve conflicts before they create rework." },
+    ],
     keywords: ["construction planning", "project management", "building construction"],
     intro:
       "A realistic construction budget is built through decisions, not guesswork. Early planning helps identify what the project includes, what materials cost, and how the work should be sequenced before those choices reach the site.",
@@ -103,10 +120,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description:
       "Understand what turnkey construction covers, from design and procurement through site execution, quality checks and final handover.",
     category: "Turnkey Solutions",
+    author: "Studio Cave Editorial Team",
     publishedAt: "2026-11-03",
     image: "/images/service/turnkey.png",
     imageAlt: "Turnkey building project moving from construction toward a completed residence",
     readTime: "6 min read",
+    contentImages: [
+      { afterSection: 0, src: "/images/services/turnkey-design-planning-4k.webp", alt: "Design planning for a coordinated turnkey project", caption: "A complete scope connects the design decisions with the work required to deliver them." },
+      { afterSection: 2, src: "/images/services/turnkey-handover-4k.webp", alt: "Completed turnkey project prepared for handover", caption: "A documented handover brings the delivery process to a clear close for the client." },
+    ],
     keywords: ["turnkey construction", "turnkey solutions", "end-to-end project execution"],
     intro:
       "Turnkey construction gives a client one coordinated route from an approved idea to a space ready to use. The exact scope varies, so a clear agreement is essential: it should explain who is responsible for each decision, supply and stage of work.",
@@ -131,10 +153,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description:
       "Explore how orientation, shading, ventilation and material choices shape comfortable, climate-aware residential architecture.",
     category: "Architecture & Planning",
+    author: "Studio Cave Editorial Team",
     publishedAt: "2026-10-27",
     image: "/images/projects/nocturne-monolith-villa-4k.webp",
     imageAlt: "Modern villa designed with deep overhangs and carefully composed openings",
     readTime: "5 min read",
+    contentImages: [
+      { afterSection: 0, src: "/images/services/building-design-4k.webp", alt: "Residential building design shaped around the site", caption: "Site orientation can guide room placement, daylight and views from the earliest design stage." },
+      { afterSection: 1, src: "/images/services/architecture.webp", alt: "Climate-aware residential architecture", caption: "Shading and ventilation work best when they are part of the architectural concept." },
+    ],
     keywords: ["residential architecture", "modern house design", "climate responsive architecture"],
     intro:
       "A home responds to more than its floor plan. Sun, wind, rain, views and privacy all influence how comfortable a building feels throughout the year. Considering these conditions early can improve the experience of a house and guide more durable design choices.",
@@ -159,10 +186,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description:
       "A practical guide to selecting interior materials that balance appearance, maintenance, performance and long-term value.",
     category: "Interior Design",
+    author: "Studio Cave Editorial Team",
     publishedAt: "2026-10-20",
     image: "/images/service/tile.png",
     imageAlt: "Carefully selected surface materials for a contemporary interior design scheme",
     readTime: "5 min read",
+    contentImages: [
+      { afterSection: 0, src: "/images/services/material-furniture-4k.webp", alt: "Interior material and furniture selections for a residential project", caption: "Material samples should be reviewed in context, with the room's use and lighting in mind." },
+      { afterSection: 1, src: "/images/services/interior-design.webp", alt: "Coordinated interior design palette and finishes", caption: "A restrained palette helps finishes, furniture and lighting feel connected throughout the home." },
+    ],
     keywords: ["interior materials", "interior design finishes", "material selection"],
     intro:
       "Material selection shapes the mood of an interior, but it also affects cleaning, repair and long-term performance. Choosing finishes as a coordinated palette helps a home feel consistent while keeping practical needs in view.",

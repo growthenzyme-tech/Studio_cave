@@ -132,7 +132,10 @@ export default function SmoothScroll() {
       e.preventDefault();
       currentY = window.scrollY;
       prevY = currentY;
-      const top = targetEl.getBoundingClientRect().top + window.scrollY;
+      const scrollMarginTop = Number.parseFloat(
+        window.getComputedStyle(targetEl).scrollMarginTop
+      ) || 0;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - scrollMarginTop;
       targetY = Math.min(getMaxScroll(), Math.max(0, top));
       startAnimation();
     };
