@@ -8,6 +8,7 @@ import WhyChooseStudioCave from "@/components/WhyChooseStudioCave";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import OurProcess from "@/components/OurProcess";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <Services />
       <FeaturedVideo />
       <Projects />
+      <OurProcess />
       <WhyChooseStudioCave />
       <FaqSection />
       <ContactSection />
