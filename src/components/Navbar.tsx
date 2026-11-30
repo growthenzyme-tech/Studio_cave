@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 type SectionTheme =
@@ -78,6 +79,7 @@ const SECTION_NAV_STYLES: Record<
 };
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(true);
   const [sectionTheme, setSectionTheme] = useState<SectionTheme>("hero-top");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -167,12 +169,13 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const homePath = pathname === "/" ? "" : "/";
   const links = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Services", href: "#services" },
+    { label: "Home", href: `${homePath}#home` },
+    { label: "About", href: `${homePath}#about` },
+    { label: "Services", href: `${homePath}#services` },
     { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "#contact" },
+    { label: "Contact", href: `${homePath}#contact` },
   ];
 
   const activeTheme: SectionTheme =
@@ -221,7 +224,7 @@ export default function Navbar() {
 
         {/* DESKTOP BUTTON */}
         <Link
-          href="#contact"
+          href={`${homePath}#contact`}
           className={`hidden items-center gap-2 rounded-full px-5 py-3 text-sm transition md:flex ${isDarkTheme
             ? "bg-white text-[#171815] hover:bg-[#e9e8e3]"
             : "bg-[#171815] text-white hover:bg-[#45483d]"

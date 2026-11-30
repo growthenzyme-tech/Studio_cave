@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { STUDIO_CONTACT_INFO } from "@/data/contact";
 import {
   FOOTER_CONTENT,
@@ -17,9 +18,12 @@ const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
  * Scroll-driven editorial Footer (`#111111`).
  */
 export default function Footer() {
+  const pathname = usePathname();
   const outerRef = useRef<HTMLElement | null>(null);
   const stickyRef = useRef<HTMLDivElement | null>(null);
   const wordmarkRef = useRef<HTMLDivElement | null>(null);
+  const resolveHref = (href: string) =>
+    href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -170,7 +174,7 @@ export default function Footer() {
                   {FOOTER_NAV_LINKS.map((item) => (
                     <li key={item.label}>
                       <Link
-                        href={item.href}
+                        href={resolveHref(item.href)}
                         className="inline-block text-sm font-normal text-white transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-white sm:text-[15px]"
                       >
                         {item.label}
@@ -188,7 +192,7 @@ export default function Footer() {
                   {FOOTER_SERVICE_LINKS.map((item) => (
                     <li key={item.label}>
                       <Link
-                        href={item.href}
+                        href={resolveHref(item.href)}
                         className="inline-block text-sm font-normal text-white transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-white sm:text-[15px]"
                       >
                         {item.label}
@@ -207,7 +211,7 @@ export default function Footer() {
                     <li key={item.label}>
                       {item.external ? (
                         <a
-                          href={item.href}
+                          href={resolveHref(item.href)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-block text-sm font-normal text-white transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-white sm:text-[15px]"
@@ -216,7 +220,7 @@ export default function Footer() {
                         </a>
                       ) : (
                         <Link
-                          href={item.href}
+                          href={resolveHref(item.href)}
                           className="inline-block text-sm font-normal text-white transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-white sm:text-[15px]"
                         >
                           {item.label}
@@ -313,7 +317,7 @@ export default function Footer() {
               {FOOTER_LEGAL_LINKS.map((item) => (
                 <Link
                   key={item.label}
-                  href={item.href}
+                  href={resolveHref(item.href)}
                   className="transition-colors hover:text-[#f5f3ee]"
                 >
                   {item.label}

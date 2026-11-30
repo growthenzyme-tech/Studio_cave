@@ -62,11 +62,7 @@ export default function FeaturedVideo() {
           </p>
 
           <h2
-            className="ml-auto max-w-2xl text-right text-[1.75rem] font-semibold leading-[1.06] tracking-[-0.015em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]"
-            style={{
-              fontFamily:
-                "var(--font-playfair), 'Playfair Display', serif",
-            }}
+            className="ml-auto max-w-2xl text-right text-[1.75rem] font-semibold leading-[1.06] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]"
           >
             {FEATURED_VIDEO.titleAccent &&
             FEATURED_VIDEO.title.endsWith(FEATURED_VIDEO.titleAccent) ? (
