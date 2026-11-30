@@ -78,11 +78,33 @@ body {
   animation: heroSupportReveal 0.8s ease 0.45s both;
 }
 
+@keyframes wordmarkFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+.wordmark-float {
+  animation: wordmarkFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .cloud-drift,
   .hero-title-reveal,
-  .hero-support-reveal {
+  .hero-support-reveal,
+  .wordmark-float,
+  .gentle-float {
     animation: none;
   }
 }

@@ -10,7 +10,12 @@ type SectionTheme =
   | "about"
   | "services"
   | "featured-film"
-  | "projects";
+  | "projects"
+  | "why-choose"
+  | "faq-dark"
+  | "faq-light"
+  | "contact"
+  | "footer";
 
 const SECTION_NAV_STYLES: Record<
   SectionTheme,
@@ -45,6 +50,31 @@ const SECTION_NAV_STYLES: Record<
       "border-b border-[#171815]/10 bg-white/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
     drawer: "bg-white/95",
   },
+  "why-choose": {
+    header:
+      "border-b border-[#171815]/10 bg-[#f6f4ef]/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-[#f6f4ef]/95",
+  },
+  "faq-dark": {
+    header:
+      "border-b border-white/12 bg-[#1f1e1c]/92 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)] backdrop-blur-md",
+    drawer: "bg-[#1f1e1c]/95",
+  },
+  "faq-light": {
+    header:
+      "border-b border-[#171815]/10 bg-[#f8f5f0]/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-[#f8f5f0]/95",
+  },
+  contact: {
+    header:
+      "border-b border-[#171815]/10 bg-white/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
+    drawer: "bg-[#f2f5f8]/95",
+  },
+  footer: {
+    header:
+      "border-b border-white/12 bg-[#111111]/92 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
+    drawer: "bg-[#111111]/95",
+  },
 };
 
 export default function Navbar() {
@@ -59,6 +89,30 @@ export default function Navbar() {
       if (scrollY <= 24) return "hero-top";
 
       const probeY = 72;
+      const footerEl = document.getElementById("footer");
+      if (footerEl && footerEl.getBoundingClientRect().top <= probeY) {
+        return "footer";
+      }
+
+      const contactEl = document.getElementById("contact");
+      if (contactEl && contactEl.getBoundingClientRect().top <= probeY) {
+        return "contact";
+      }
+
+      const faqEl = document.getElementById("faq");
+      if (faqEl && faqEl.getBoundingClientRect().top <= probeY) {
+        const faqBannerEl = document.getElementById("faq-banner");
+        if (faqBannerEl && faqBannerEl.getBoundingClientRect().bottom > probeY) {
+          return "faq-dark";
+        }
+        return "faq-light";
+      }
+
+      const whyChooseEl = document.getElementById("why-choose");
+      if (whyChooseEl && whyChooseEl.getBoundingClientRect().top <= probeY) {
+        return "why-choose";
+      }
+
       const projectsEl = document.getElementById("projects");
       if (projectsEl && projectsEl.getBoundingClientRect().top <= probeY) {
         return "projects";
@@ -125,7 +179,10 @@ export default function Navbar() {
     menuOpen && sectionTheme === "hero-top" ? "hero" : sectionTheme;
   const activeStyle = SECTION_NAV_STYLES[activeTheme];
   const isCompact = activeTheme !== "hero-top" || menuOpen;
-  const isDarkTheme = activeTheme === "services";
+  const isDarkTheme =
+    activeTheme === "services" ||
+    activeTheme === "faq-dark" ||
+    activeTheme === "footer";
 
   return (
     <header
