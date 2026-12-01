@@ -70,9 +70,9 @@ export function hydrateEditorSections(
     const legacyImagesForIndex =
       ownImages.length === 0
         ? safeLegacyImages.filter((img) => {
-            const clampedIndex = Math.min(Math.max(0, img.afterSection ?? 0), safeSections.length - 1);
-            return clampedIndex === index;
-          })
+          const clampedIndex = Math.min(Math.max(0, img.afterSection ?? 0), safeSections.length - 1);
+          return clampedIndex === index;
+        })
         : [];
 
     const sourceImages = ownImages.length > 0 ? ownImages : legacyImagesForIndex;
@@ -261,14 +261,14 @@ export default function BlogSectionsEditor({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className={labelClass}>Article sections</p>
-          <p className="mt-0.5 text-[11px] text-[#666660]">
+          <p className="mt-0.5 text-[11px] text-[#606970]">
             {sections.length} {sections.length === 1 ? "section" : "sections"} · Add content and images inside each section.
           </p>
         </div>
         <button
           type="button"
           onClick={() => insertSectionAt(sections.length)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#111111] px-3.5 py-2 text-xs font-semibold text-[#FACC15] transition hover:bg-[#242424]"
+          className="inline-flex items-center gap-1.5 bg-[#191a18] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c96e64]"
         >
           <Plus size={14} />
           Add New Section
@@ -276,13 +276,13 @@ export default function BlogSectionsEditor({
       </div>
 
       {sections.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#D4D4CC] bg-[#FAFAF8] p-8 text-center">
-          <p className="text-sm font-medium text-[#111111]">No sections added yet.</p>
-          <p className="mt-1 text-xs text-[#666660]">Add a section to write content and attach images.</p>
+        <div className="border border-dashed border-[#191a18]/25 bg-[#f8f8f7] p-8 text-center">
+          <p className="text-sm font-semibold text-[#162432]">No sections added yet.</p>
+          <p className="mt-1 text-xs text-[#606970]">Add a section to write content and attach images.</p>
           <button
             type="button"
             onClick={() => insertSectionAt(0)}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#111111] px-4 py-2 text-xs font-semibold text-[#FACC15] hover:bg-[#242424]"
+            className="mt-4 inline-flex items-center gap-1.5 bg-[#191a18] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c96e64]"
           >
             <Plus size={14} />
             Add New Section
@@ -299,16 +299,16 @@ export default function BlogSectionsEditor({
               <section
                 key={section.id}
                 aria-label={`Section ${index + 1}`}
-                className="rounded-xl border border-[#E6E6E2] bg-[#FCFCFA] p-4 transition-all sm:p-5"
+                className="border border-[#191a18]/12 bg-[#f8f8f7] p-4 transition-all sm:p-5"
               >
                 {/* Card Header: Numbering and Delete */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECECE6] pb-3">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-[#111111] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FACC15]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#191a18]/10 pb-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="border-l-2 border-[#c96e64] bg-[#20211f] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                       Section {index + 1}
                     </span>
 
-                    <span className="text-[11px] text-[#666660]">
+                    <span className="text-[11px] text-[#6d747a]">
                       {section.images.length} {section.images.length === 1 ? "image" : "images"}
                     </span>
                   </div>
@@ -318,7 +318,7 @@ export default function BlogSectionsEditor({
                       type="button"
                       onClick={() => setConfirmDeleteId(confirmDeleteId === section.id ? null : section.id)}
                       title="Delete section"
-                      className="inline-flex items-center gap-1 rounded-md border border-[#e5c8c5] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#9c4b42] hover:bg-[#fbf1ef]"
+                      className="inline-flex items-center gap-1 border border-[#e5c8c5] bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#9c4b42] hover:bg-[#fbf1ef]"
                     >
                       <Trash2 size={12} />
                       Delete
@@ -388,13 +388,13 @@ export default function BlogSectionsEditor({
                 </div>
 
                 {/* Independent Section Image Upload & Preview Gallery */}
-                <div className="mt-4 space-y-3 rounded-lg border border-[#E6E6E2] bg-white p-3.5">
+                <div className="mt-4 space-y-3 border border-[#191a18]/12 bg-white p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111111]">
-                      <ImagePlus size={14} className="text-[#CA8A04]" />
+                    <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#162432]">
+                      <ImagePlus size={14} className="text-[#c96e64]" />
                       Section {index + 1} Images
                     </p>
-                    <span className="text-[11px] text-[#666660]">
+                    <span className="text-[11px] text-[#6d747a]">
                       Upload or drag &amp; drop multiple images
                     </span>
                   </div>
@@ -422,12 +422,12 @@ export default function BlogSectionsEditor({
                         void handleFilesForSection(section.id, event.dataTransfer.files);
                       }
                     }}
-                    className={`flex flex-col items-center justify-center rounded-lg border border-dashed px-4 py-4 text-center transition ${
+                    className={`flex flex-col items-center justify-center border border-dashed px-4 py-4 text-center transition ${
                       uploadState
-                        ? "cursor-wait border-[#EAB308] bg-[#FEFCE8] opacity-80"
+                        ? "cursor-wait border-[#c96e64] bg-[#fdf5f4] opacity-80"
                         : isFileDropActive
-                          ? "cursor-copy border-[#111111] bg-[#FEF9C3]/60"
-                          : "cursor-pointer border-[#D4D4CC] bg-[#FAFAF8] hover:border-[#111111] hover:bg-[#FEFCE8]/60"
+                          ? "cursor-copy border-[#c96e64] bg-[#fdf5f4]"
+                          : "cursor-pointer border-[#191a18]/25 bg-[#f8f8f7] hover:border-[#c96e64] hover:bg-[#fdf5f4]/60"
                     }`}
                   >
                     <input
@@ -443,13 +443,13 @@ export default function BlogSectionsEditor({
                         event.currentTarget.value = "";
                       }}
                     />
-                    <UploadCloud size={20} className="text-[#CA8A04]" />
-                    <span className="mt-1.5 text-xs font-semibold text-[#111111]">
+                    <UploadCloud size={20} className="text-[#c96e64]" />
+                    <span className="mt-1.5 text-xs font-semibold text-[#162432]">
                       {isFileDropActive
                         ? "Drop images to upload to this section"
                         : "Click to select or drag & drop images"}
                     </span>
-                    <span className="mt-0.5 text-[11px] text-[#666660]">
+                    <span className="mt-0.5 text-[11px] text-[#606970]">
                       Select multiple JPG, PNG, WebP, or GIF files at once
                     </span>
                   </label>
@@ -470,12 +470,12 @@ export default function BlogSectionsEditor({
                         }
                       }}
                       placeholder="Or paste an image URL and click Add"
-                      className="w-full rounded-lg border border-[#D9D9D3] bg-white px-3 py-2 text-xs text-[#111111] outline-none focus:border-[#111111]"
+                      className="w-full border border-[#191a18]/20 bg-white px-3 py-2 text-xs text-[#191a18] outline-none focus:border-[#c96e64]"
                     />
                     <button
                       type="button"
                       onClick={() => addImageUrlToSection(section.id)}
-                      className="shrink-0 rounded-lg border border-[#D4D4CC] bg-[#FAFAF8] px-3 py-2 text-xs font-semibold text-[#111111] hover:border-[#111111] hover:bg-[#FEF9C3]/40"
+                      className="shrink-0 border border-[#191a18]/25 bg-white px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#191a18] transition-colors hover:border-[#c96e64] hover:text-[#9e4f59]"
                     >
                       Add URL
                     </button>
@@ -486,21 +486,21 @@ export default function BlogSectionsEditor({
                     <div
                       role="status"
                       aria-live="polite"
-                      className="rounded-lg border border-[#E6E6E2] bg-[#FAFAF8] p-3"
+                      className="border border-[#191a18]/12 bg-[#f8f8f7] p-3"
                     >
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="min-w-0 truncate font-medium text-[#111111]">
+                        <span className="min-w-0 truncate font-medium text-[#191a18]">
                           {uploadState.phase === "optimizing" ? "Preparing" : "Uploading"} ({uploadState.completed + 1}/{uploadState.total}): {uploadState.currentName}
                         </span>
                         {uploadState.phase === "uploading" && (
-                          <span className="shrink-0 font-semibold text-[#A16207]">
+                          <span className="shrink-0 font-bold text-[#c76f77]">
                             {uploadState.progress}%
                           </span>
                         )}
                       </div>
-                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#ECECE6]">
+                      <div className="mt-2 h-1.5 overflow-hidden bg-[#ecece6]">
                         <div
-                          className="h-full rounded-full bg-[#FACC15] transition-[width] duration-200"
+                          className="h-full bg-[#c96e64] transition-[width] duration-200"
                           style={{
                             width:
                               uploadState.phase === "optimizing"
@@ -525,9 +525,9 @@ export default function BlogSectionsEditor({
                       {section.images.map((image, imgIdx) => (
                         <div
                           key={image.id}
-                          className="group relative overflow-hidden rounded-lg border border-[#e5e4de] bg-[#fcfcfa]"
+                          className="group relative overflow-hidden border border-[#191a18]/12 bg-[#f8f8f7]"
                         >
-                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#ecebe6]">
+                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e5e3dd]">
                             <img
                               src={image.src}
                               alt={image.alt || `Section ${index + 1} preview ${imgIdx + 1}`}
@@ -542,11 +542,11 @@ export default function BlogSectionsEditor({
                                   images: sec.images.filter((item) => item.id !== image.id),
                                 }))
                               }
-                              className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-[#9c4b42]"
+                              className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center bg-[#191a18]/80 text-white transition hover:bg-[#9c4b42]"
                             >
                               <X size={14} />
                             </button>
-                            <span className="absolute bottom-2 left-2 rounded bg-black/65 px-2 py-0.5 text-[10px] font-medium text-white">
+                            <span className="absolute bottom-2 left-2 bg-[#191a18]/75 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white">
                               Image {imgIdx + 1}
                             </span>
                           </div>
@@ -564,7 +564,7 @@ export default function BlogSectionsEditor({
                                   ),
                                 }));
                               }}
-                              className="w-full rounded border border-[#D9D9D3] bg-white px-2.5 py-1.5 text-xs text-[#111111] outline-none focus:border-[#111111]"
+                              className="w-full border border-[#191a18]/20 bg-white px-2.5 py-1.5 text-xs text-[#191a18] outline-none focus:border-[#c96e64]"
                             />
                             <input
                               aria-label={`Section ${index + 1} image ${imgIdx + 1} caption`}
@@ -579,7 +579,7 @@ export default function BlogSectionsEditor({
                                   ),
                                 }));
                               }}
-                              className="w-full rounded border border-[#D9D9D3] bg-white px-2.5 py-1.5 text-xs text-[#111111] outline-none focus:border-[#111111]"
+                              className="w-full border border-[#191a18]/20 bg-white px-2.5 py-1.5 text-xs text-[#191a18] outline-none focus:border-[#c96e64]"
                             />
                           </div>
                         </div>
@@ -598,7 +598,7 @@ export default function BlogSectionsEditor({
           <button
             type="button"
             onClick={() => insertSectionAt(sections.length)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#111111] bg-white px-3.5 py-2 text-xs font-semibold text-[#111111] transition hover:bg-[#FEF9C3]/50"
+            className="inline-flex items-center gap-1.5 border border-[#191a18]/25 bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#191a18] transition-colors hover:border-[#c96e64] hover:text-[#9e4f59]"
           >
             <Plus size={14} />
             Add New Section

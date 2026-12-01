@@ -61,40 +61,40 @@ export default function AdminLogin() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#111111] px-5">
+    <main className="flex min-h-screen items-center justify-center bg-[#20211f] px-5">
       <form
         onSubmit={handleLogin}
-        className="w-full max-w-md rounded-2xl border border-white/10 bg-white p-8 shadow-2xl"
+        className="w-full max-w-md border border-[#191a18]/12 bg-white p-8 shadow-2xl sm:p-10"
       >
-        <p className="mb-2 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A16207]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#FACC15]" aria-hidden="true" />
+        <p className="mb-3 inline-flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#6d747a]">
+          <span className="h-[2px] w-6 bg-[#c96e64]" aria-hidden="true" />
           Content Management
         </p>
-        <h1 className="mb-2 text-2xl font-semibold text-[#111111]">
+        <h1 className="mb-2 text-2xl font-bold tracking-[-0.02em] text-[#162432]">
           Studio Cave Admin
         </h1>
 
-        <p className="mb-8 text-sm text-[#666660]">
+        <p className="mb-8 text-sm text-[#606970]">
           Sign in to manage your blog content.
         </p>
 
-        <label className="mb-2 block text-xs font-semibold text-[#111111]">Email</label>
+        <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#191a18]">Email</label>
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mb-5 w-full rounded-lg border border-[#D4D4CC] bg-white p-3 text-sm text-[#111111] outline-none focus:border-[#111111]"
+          className="mb-5 w-full border border-[#191a18]/20 bg-white p-3 text-sm text-[#191a18] outline-none transition focus:border-[#c96e64]"
           placeholder="Admin email"
         />
 
-        <label className="mb-2 block text-xs font-semibold text-[#111111]">Password</label>
+        <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#191a18]">Password</label>
         <input
           type="password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mb-5 w-full rounded-lg border border-[#D4D4CC] bg-white p-3 text-sm text-[#111111] outline-none focus:border-[#111111]"
+          className="mb-5 w-full border border-[#191a18]/20 bg-white p-3 text-sm text-[#191a18] outline-none transition focus:border-[#c96e64]"
           placeholder="Password"
         />
 
@@ -102,22 +102,22 @@ export default function AdminLogin() {
           type="button"
           onClick={() => void handlePasswordReset()}
           disabled={resetting}
-          className="-mt-2 mb-5 text-sm font-medium text-[#A16207] hover:underline disabled:opacity-60"
+          className="-mt-1 mb-5 text-xs font-bold uppercase tracking-[0.12em] text-[#c76f77] transition-colors hover:text-[#9e4f59] disabled:opacity-60"
         >
           {resetting ? "Sending reset email…" : "Forgot password?"}
         </button>
 
         {error && (
-          <p className="mb-4 rounded-lg bg-[#fbefed] p-3 text-sm text-[#99443d]">{error}</p>
+          <p className="mb-4 border border-[#e5c8c5] bg-[#fbefed] p-3 text-sm text-[#99443d]">{error}</p>
         )}
         {notice && (
-          <p role="status" className="mb-4 rounded-lg bg-[#FEF9C3] p-3 text-sm text-[#854D0E]">{notice}</p>
+          <p role="status" className="mb-4 border border-[#c96e64]/35 bg-[#fdf5f4] p-3 text-sm text-[#9e4f59]">{notice}</p>
         )}
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-[#FACC15] p-3 font-semibold text-[#111111] transition hover:bg-[#FDE047] disabled:opacity-60"
+          className="w-full bg-[#191a18] p-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#c96e64] disabled:opacity-60"
         >
           {loading ? "Signing in..." : "Sign In"}
         </button>

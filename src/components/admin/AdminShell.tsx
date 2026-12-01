@@ -31,7 +31,7 @@ export default function AdminShell({
   const title = pageTitles[pathname] || "Blog Management";
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] text-[#111111]">
+    <div className="min-h-screen bg-[#f5f4f0] text-[#191a18]">
       <AdminSidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}

@@ -409,18 +409,18 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
     }
   };
 
-  const inputClass = "mt-1.5 w-full rounded-lg border border-[#D9D9D3] bg-white px-3.5 py-3 text-sm text-[#111111] outline-none transition focus:border-[#111111] focus:ring-2 focus:ring-[#FACC15]/40";
-  const labelClass = "block text-xs font-semibold text-[#111111]";
+  const inputClass = "mt-1.5 w-full border border-[#191a18]/20 bg-white px-3.5 py-3 text-sm text-[#191a18] outline-none transition focus:border-[#c96e64]";
+  const labelClass = "block text-[10px] font-bold uppercase tracking-[0.14em] text-[#191a18]";
 
   const renderFeedback = (announce = false) => (
     <>
       {error && (
-        <p role={announce ? "alert" : undefined} className="rounded-lg border border-[#e5c8c5] bg-[#fbefed] p-3 text-xs leading-5 text-[#99443d]">
+        <p role={announce ? "alert" : undefined} className="border border-[#e5c8c5] bg-[#fbefed] p-3 text-xs leading-5 text-[#99443d]">
           {error}
         </p>
       )}
       {message && (
-        <p role={announce ? "status" : undefined} className="rounded-lg border border-[#FACC15]/60 bg-[#FEF9C3] p-3 text-xs font-medium leading-5 text-[#111111]">
+        <p role={announce ? "status" : undefined} className="border border-[#c96e64]/40 bg-[#fdf5f4] p-3 text-xs font-medium leading-5 text-[#9e4f59]">
           {message}
         </p>
       )}
@@ -432,15 +432,15 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
       <img
         src={post.image || "/images/about-architecture-4k.webp"}
         alt={post.imageAlt || post.title}
-        className="h-16 w-24 shrink-0 rounded-lg border border-[#E6E6E2] bg-[#ECECE7] object-cover sm:h-20 sm:w-28"
+        className="h-16 w-24 shrink-0 border border-[#191a18]/12 bg-[#e5e3dd] object-cover sm:h-20 sm:w-28"
       />
       <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-[#111111]">{post.title}</p>
-        <p className="mt-1 text-xs text-[#666660]">
-          {post.category} · {formatArticleDate(post.publishedAt)} · By {post.author || "Studio Cave Editorial Team"}
+        <p className="truncate text-sm font-bold tracking-[-0.015em] text-[#162432]">{post.title}</p>
+        <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#6d747a]">
+          {formatArticleDate(post.publishedAt)} · {post.category} · {post.author || "Studio Cave Editorial Team"}
         </p>
-        <span className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ${post.published ? "bg-[#111111] text-[#FACC15]" : "border border-[#D9D9D3] bg-[#F7F7F5] text-[#555550]"}`}>
-          <span className={`h-1.5 w-1.5 rounded-full ${post.published ? "bg-[#FACC15]" : "bg-[#8A8A82]"}`} aria-hidden="true" />
+        <span className={`mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] ${post.published ? "border border-[#c96e64]/35 bg-[#fdf5f4] text-[#9e4f59]" : "border border-[#191a18]/15 bg-[#f5f4f0] text-[#606970]"}`}>
+          <span className={`h-1.5 w-1.5 ${post.published ? "bg-[#c96e64]" : "bg-[#8a8a82]"}`} aria-hidden="true" />
           {post.published ? "Published" : "Draft"}
         </span>
       </div>
@@ -452,61 +452,64 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
       <section className={`space-y-5 ${view === "editor" ? "hidden" : ""}`}>
         {view !== "list" && <div className="grid gap-4 sm:grid-cols-3">
           {[
-            ["Total posts", posts.length, "bg-[#111111] text-white border-black", "text-[#FACC15]", "text-white/65"],
-            ["Published", publishedCount, "bg-white text-[#111111] border-[#E6E6E2]", "text-[#111111]", "text-[#666660]"],
-            ["Drafts", posts.length - publishedCount, "bg-white text-[#111111] border-[#E6E6E2]", "text-[#111111]", "text-[#666660]"],
-          ].map(([label, count, cardStyle, countStyle, labelStyle]) => (
-            <div key={String(label)} className={`rounded-xl border p-5 shadow-sm ${cardStyle}`}>
+            ["Total posts", posts.length, "border-[#20211f] bg-[#20211f] text-white", "text-white", "text-white/65", "bg-[#c96e64]"],
+            ["Published", publishedCount, "border-[#191a18]/12 bg-white text-[#191a18]", "text-[#162432]", "text-[#6d747a]", "bg-[#c96e64]"],
+            ["Drafts", posts.length - publishedCount, "border-[#191a18]/12 bg-white text-[#191a18]", "text-[#162432]", "text-[#6d747a]", "bg-[#6d747a]"],
+          ].map(([label, count, cardStyle, countStyle, labelStyle, barStyle]) => (
+            <div key={String(label)} className={`border p-5 ${cardStyle}`}>
               <div className="flex items-center justify-between">
-                <p className={`text-sm font-medium ${labelStyle}`}>{label}</p>
-                <span className="h-2 w-2 rounded-full bg-[#FACC15]" aria-hidden="true" />
+                <p className={`text-[10px] font-bold uppercase tracking-[0.16em] ${labelStyle}`}>{label}</p>
+                <span className={`h-[2px] w-7 ${barStyle}`} aria-hidden="true" />
               </div>
-              <p className={`mt-2 text-3xl font-semibold ${countStyle}`}>{count}</p>
+              <p className={`mt-3 text-3xl font-bold tracking-[-0.03em] ${countStyle}`}>{count}</p>
             </div>
           ))}
         </div>}
 
-        {view !== "list" && <section className="rounded-xl border border-[#E6E6E2] bg-white p-5 shadow-sm sm:p-6" aria-labelledby="recent-posts-title">
-          <div className="flex items-end justify-between gap-3">
+        {view !== "list" && <section className="border border-[#191a18]/12 bg-white p-5 sm:p-6" aria-labelledby="recent-posts-title">
+          <div className="flex items-end justify-between gap-3 border-b border-[#191a18]/10 pb-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A16207]">Overview</p>
-              <h2 id="recent-posts-title" className="mt-1 text-lg font-semibold text-[#111111]">Latest blogs created</h2>
+              <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#c76f77]">
+                <span className="h-[2px] w-5 bg-[#c96e64]" aria-hidden="true" />
+                Overview
+              </p>
+              <h2 id="recent-posts-title" className="mt-1.5 text-lg font-bold tracking-[-0.02em] text-[#162432]">Latest blogs created</h2>
             </div>
-            {view === "dashboard" ? <a href="/admin/blogs" className="text-xs font-semibold text-[#111111] underline decoration-[#FACC15] decoration-2 underline-offset-4 hover:text-[#A16207]">View all blogs</a> : <span className="text-xs text-[#666660]">Latest {recentlyUpdated.length}</span>}
+            {view === "dashboard" ? <a href="/admin/blogs" className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#c76f77] transition-colors hover:text-[#9e4f59]">View all blogs</a> : <span className="text-xs text-[#6d747a]">Latest {recentlyUpdated.length}</span>}
           </div>
-          {loading ? <p className="py-6 text-sm text-[#666660]">Loading recent posts…</p> : recentlyUpdated.length === 0 ? (
-            <p className="py-6 text-sm leading-6 text-[#666660]">No blogs have been created yet. Create your first blog to see it here.</p>
+          {loading ? <p className="py-6 text-sm text-[#606970]">Loading recent posts…</p> : recentlyUpdated.length === 0 ? (
+            <p className="py-6 text-sm leading-6 text-[#606970]">No blogs have been created yet. Create your first blog to see it here.</p>
           ) : (
-            <ul className="mt-4 divide-y divide-[#ECECE6]">
+            <ul className="mt-2 divide-y divide-[#191a18]/10">
               {recentlyUpdated.map((post) => <li key={post.slug} className="flex flex-wrap items-center justify-between gap-4 py-4">
                 {renderPostSummary(post)}
-                {view !== "dashboard" && <button type="button" onClick={() => startEdit(post)} className="shrink-0 rounded-md border border-[#D4D4CC] px-3 py-2 text-xs font-semibold text-[#111111] hover:border-[#111111] hover:bg-[#FEF9C3]/40">Edit</button>}
+                {view !== "dashboard" && <button type="button" onClick={() => startEdit(post)} className="shrink-0 border border-[#191a18]/25 bg-white px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#191a18] transition-colors hover:border-[#c96e64] hover:text-[#9e4f59]">Edit</button>}
               </li>)}
             </ul>
           )}
         </section>}
 
-        {view !== "dashboard" && <section id="posts" className="scroll-mt-24 rounded-xl border border-[#E6E6E2] bg-white p-5 shadow-sm sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        {view !== "dashboard" && <section id="posts" className="scroll-mt-24 border border-[#191a18]/12 bg-white p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#191a18]/10 pb-4">
             <div>
-              <h2 className="text-lg font-semibold text-[#111111]">Blog posts</h2>
-              <p className="mt-1 text-xs text-[#666660]">Published posts appear on the public journal.</p>
+              <h2 className="text-lg font-bold tracking-[-0.02em] text-[#162432]">Blog posts</h2>
+              <p className="mt-1 text-xs text-[#606970]">Published posts appear on the public journal.</p>
             </div>
             <div className="flex gap-2">
 
-              <Link href="/admin/blogs/new" className="rounded-lg bg-[#FACC15] px-3.5 py-2 text-xs font-semibold text-[#111111] transition hover:bg-[#FDE047]">Create New Blog</Link>
+              <Link href="/admin/blogs/new" className="bg-[#191a18] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#c96e64]">Create New Blog</Link>
             </div>
           </div>
 
-          {loading ? <p className="py-10 text-sm text-[#666660]">Loading posts…</p> : posts.length === 0 ? (
-            <p className="py-10 text-sm text-[#666660]">No blog posts yet. Create a new blog to get started.</p>
+          {loading ? <p className="py-10 text-sm text-[#606970]">Loading posts…</p> : posts.length === 0 ? (
+            <p className="py-10 text-sm text-[#606970]">No blog posts yet. Create a new blog to get started.</p>
           ) : (
-            <div className="mt-5 divide-y divide-[#ECECE6]">
+            <div className="mt-2 divide-y divide-[#191a18]/10">
               {posts.map((post) => <article key={post.slug} className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
                 {renderPostSummary(post)}
                 <div className="flex shrink-0 gap-2">
-                  {view === "list" ? <Link href={`/admin/blogs/new?edit=${encodeURIComponent(post.slug)}`} className="rounded-md border border-[#D4D4CC] px-3 py-2 text-xs font-semibold text-[#111111] hover:border-[#111111] hover:bg-[#F7F7F5]">Edit</Link> : <button type="button" onClick={() => startEdit(post)} className="rounded-md border border-[#D4D4CC] px-3 py-2 text-xs font-semibold text-[#111111] hover:border-[#111111] hover:bg-[#F7F7F5]">Edit</button>}
-                  <button type="button" onClick={() => void deletePost(post)} className="rounded-md border border-[#e5c8c5] px-3 py-2 text-xs font-semibold text-[#9c4b42] hover:bg-[#fbf1ef]">Delete</button>
+                  {view === "list" ? <Link href={`/admin/blogs/new?edit=${encodeURIComponent(post.slug)}`} className="border border-[#191a18]/25 bg-white px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#191a18] transition-colors hover:border-[#c96e64] hover:text-[#9e4f59]">Edit</Link> : <button type="button" onClick={() => startEdit(post)} className="border border-[#191a18]/25 bg-white px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#191a18] transition-colors hover:border-[#c96e64] hover:text-[#9e4f59]">Edit</button>}
+                  <button type="button" onClick={() => void deletePost(post)} className="border border-[#e5c8c5] bg-white px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#9c4b42] transition-colors hover:bg-[#fbf1ef]">Delete</button>
                 </div>
               </article>)}
             </div>
@@ -514,13 +517,16 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
         </section>}
       </section>
 
-      <section id="blog-editor" className={`h-fit scroll-mt-24 rounded-xl border border-[#E6E6E2] bg-white p-5 shadow-sm sm:p-6 ${view === "dashboard" || view === "list" ? "hidden" : ""}`}>
-        <div className="mb-5 flex items-start justify-between gap-3 border-b border-[#ECECE6] pb-4">
+      <section id="blog-editor" className={`h-fit scroll-mt-24 border border-[#191a18]/12 bg-white p-5 sm:p-6 ${view === "dashboard" || view === "list" ? "hidden" : ""}`}>
+        <div className="mb-5 flex items-start justify-between gap-3 border-b border-[#191a18]/10 pb-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-[#A16207]">{editingSlug ? "Edit article" : "Create article"}</p>
-            <h2 className="mt-1 text-lg font-semibold text-[#111111]">{editingSlug ? draft.title || "Update post" : "New blog post"}</h2>
+            <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#c76f77]">
+              <span className="h-[2px] w-5 bg-[#c96e64]" aria-hidden="true" />
+              {editingSlug ? "Edit article" : "Create article"}
+            </p>
+            <h2 className="mt-1.5 text-lg font-bold tracking-[-0.02em] text-[#162432]">{editingSlug ? draft.title || "Update post" : "New blog post"}</h2>
           </div>
-          {editingSlug && <button type="button" onClick={startNew} className="text-xs font-semibold text-[#666660] hover:text-[#111111]">Cancel edit</button>}
+          {editingSlug && <button type="button" onClick={startNew} className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6d747a] hover:text-[#191a18]">Cancel edit</button>}
         </div>
 
         {(error || message) && <div className="mb-4">{renderFeedback(true)}</div>}
@@ -564,7 +570,7 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
             />
           </label>
           <div className="space-y-3">
-            <label className={`block rounded-xl border border-dashed border-[#D4D4CC] bg-[#FAFAF8] p-4 transition hover:border-[#111111] hover:bg-[#FEFCE8]/60 ${uploadingImage ? "cursor-wait opacity-70" : "cursor-pointer"}`}>
+            <label className={`block border border-dashed border-[#191a18]/25 bg-[#f8f8f7] p-4 transition hover:border-[#c96e64] hover:bg-[#fdf5f4]/60 ${uploadingImage ? "cursor-wait opacity-70" : "cursor-pointer"}`}>
               <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" disabled={uploadingImage} className="sr-only" onChange={(event) => {
                 const file = event.target.files?.[0];
                 if (file) uploadImage(file, (url) => updateDraft("image", url));
@@ -572,33 +578,33 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
               }} />
               <span className="flex flex-wrap items-center justify-between gap-3">
                 <span>
-                  <span className="block text-sm font-semibold text-[#111111]">{draft.image ? "Replace featured image" : "Choose a featured image"}</span>
-                  <span className="mt-1 block text-xs text-[#666660]">JPG, PNG, WebP or GIF · under 10 MB</span>
+                  <span className="block text-sm font-semibold text-[#162432]">{draft.image ? "Replace featured image" : "Choose a featured image"}</span>
+                  <span className="mt-1 block text-xs text-[#606970]">JPG, PNG, WebP or GIF · under 10 MB</span>
                 </span>
-                <span className="rounded-lg bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FACC15]">Browse files</span>
+                <span className="bg-[#191a18] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Browse files</span>
               </span>
             </label>
-            {uploadingImage && <div className="rounded-xl border border-[#E6E6E2] bg-white p-4" role="status" aria-live="polite">
+            {uploadingImage && <div className="border border-[#191a18]/12 bg-white p-4" role="status" aria-live="polite">
               <div className="flex items-center justify-between gap-3 text-xs">
-                <span className="min-w-0 truncate font-medium text-[#111111]">{uploadPhase === "optimizing" ? "Preparing image" : "Uploading image"}: {uploadName}</span>
-                {uploadPhase === "uploading" && <span className="shrink-0 font-semibold text-[#A16207]">{uploadProgress}%</span>}
+                <span className="min-w-0 truncate font-medium text-[#191a18]">{uploadPhase === "optimizing" ? "Preparing image" : "Uploading image"}: {uploadName}</span>
+                {uploadPhase === "uploading" && <span className="shrink-0 font-bold text-[#c76f77]">{uploadProgress}%</span>}
               </div>
-              {uploadPhase === "optimizing" ? <div className="mt-3 flex items-center gap-2 text-xs text-[#666660]"><span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#E6E6E2] border-t-[#111111]" />Reducing the file size for a faster upload…</div> : <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#ECECE6]">
-                <div className="h-full rounded-full bg-[#FACC15] transition-[width] duration-200" style={{ width: `${uploadProgress}%` }} />
+              {uploadPhase === "optimizing" ? <div className="mt-3 flex items-center gap-2 text-xs text-[#606970]"><span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#e5e3dd] border-t-[#c96e64]" />Reducing the file size for a faster upload…</div> : <div className="mt-3 h-1.5 overflow-hidden bg-[#ecece6]">
+                <div className="h-full bg-[#c96e64] transition-[width] duration-200" style={{ width: `${uploadProgress}%` }} />
               </div>}
               {uploadPhase === "uploading" && <button type="button" onClick={() => uploadTaskRef.current?.cancel()} className="mt-3 text-xs font-semibold text-[#9c4b42] hover:underline">Cancel upload</button>}
             </div>}
             {uploadError && !uploadingImage && (
-              <p role="alert" className="rounded-lg bg-[#fbefed] p-3 text-xs leading-5 text-[#99443d]">
+              <p role="alert" className="border border-[#e5c8c5] bg-[#fbefed] p-3 text-xs leading-5 text-[#99443d]">
                 {uploadError}
               </p>
             )}
-            {draft.image && !uploadingImage && <div className="flex items-center gap-3 rounded-xl border border-[#E6E6E2] bg-white p-3">
-              <img src={draft.image} alt={draft.imageAlt || "Featured image preview"} className="h-16 w-24 rounded-md bg-[#ECECE7] object-cover" />
+            {draft.image && !uploadingImage && <div className="flex items-center gap-3 border border-[#191a18]/12 bg-white p-3">
+              <img src={draft.image} alt={draft.imageAlt || "Featured image preview"} className="h-16 w-24 bg-[#e5e3dd] object-cover" />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-[#111111]">Image uploaded</p>
+                <p className="text-xs font-semibold text-[#162432]">Image uploaded</p>
                 {!draft.image.startsWith("data:") && (
-                  <p className="mt-1 truncate text-[11px] text-[#666660]">{draft.image}</p>
+                  <p className="mt-1 truncate text-[11px] text-[#606970]">{draft.image}</p>
                 )}
               </div>
               <button type="button" onClick={() => updateDraft("image", "")} className="shrink-0 text-xs font-semibold text-[#9c4b42] hover:underline">Remove</button>
@@ -648,7 +654,7 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
               value="draft"
               onClick={() => { submitModeRef.current = "draft"; }}
               disabled={saving || uploadingImage || uploadingSections}
-              className="w-full rounded-lg border border-[#111111] bg-white px-4 py-3 text-sm font-semibold text-[#111111] transition hover:bg-[#F7F7F5] disabled:cursor-wait disabled:opacity-60"
+              className="w-full border border-[#191a18]/25 bg-white px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#191a18] transition-colors hover:border-[#191a18] hover:bg-[#f5f4f0] disabled:cursor-wait disabled:opacity-60"
             >
               {saving ? "Saving…" : "Save as draft"}
             </button>
@@ -658,7 +664,7 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
               value="publish"
               onClick={() => { submitModeRef.current = "publish"; }}
               disabled={saving || uploadingImage || uploadingSections}
-              className="w-full rounded-lg bg-[#FACC15] px-4 py-3 text-sm font-semibold text-[#111111] shadow-sm transition hover:bg-[#FDE047] disabled:cursor-wait disabled:opacity-60"
+              className="w-full bg-[#191a18] px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c96e64] disabled:cursor-wait disabled:opacity-60"
             >
               {saving ? "Saving…" : "Save and publish"}
             </button>

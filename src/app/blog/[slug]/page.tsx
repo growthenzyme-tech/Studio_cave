@@ -166,7 +166,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <Link href={`/blog/${item.slug}`} className="relative mb-3 block aspect-[1.65] overflow-hidden bg-[#e4e2dc]" aria-label={`Read ${item.title}`}>
                     <Image src={item.image} alt={item.imageAlt} fill sizes="240px" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                   </Link>
-                  <time dateTime={item.publishedAt} className="text-[9px] font-semibold uppercase tracking-[0.1em] text-[#777872]">{formatArticleDate(item.publishedAt)}</time>
+                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#777872]">
+                    <span>{formatCategory(item.category)}</span>
+                    <span aria-hidden="true">·</span>
+                    <time dateTime={item.publishedAt}>{formatArticleDate(item.publishedAt)}</time>
+                  </div>
                   <h3 className="mt-1.5 text-sm font-semibold leading-5 text-[#191a18]"><Link href={`/blog/${item.slug}`} className="transition-colors group-hover:text-[#9e4f59]">{item.title}</Link></h3>
                   <Link href={`/blog/${item.slug}`} className="mt-2 inline-block text-[9px] font-bold uppercase tracking-[0.14em] text-[#c76f77]">Read article</Link>
                 </article>)}
@@ -181,18 +185,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <div className="mx-auto max-w-[1180px]">
           <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-4"><div><p className="mb-2 text-[9px] font-bold uppercase tracking-[0.19em] text-[#777872]">Keep exploring</p><h2 id="more-articles" className="text-2xl font-semibold tracking-tight">More from the journal</h2></div><Link href="/blog" className="hidden items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] sm:inline-flex">All articles <ArrowUpRight size={14} /></Link></div>
           <div className="grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-x-8 lg:gap-x-12">
-            {moreArticles.map((item) => <article key={item.slug} className="group flex min-w-0 flex-col border-t border-black/12 pt-5">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#6d747a] sm:text-[10px]">
-                <span>{formatCategory(item.category)}</span><span aria-hidden="true">·</span><time dateTime={item.publishedAt}>{formatArticleDate(item.publishedAt)}</time>
-              </div>
-              <h3 className="mt-3 text-xl font-bold leading-[1.2] tracking-[-0.02em] text-[#162432] sm:text-2xl"><Link href={`/blog/${item.slug}`} className="transition-colors hover:text-[#c76f77]">{item.title}</Link></h3>
-              <p className="mt-2.5 text-xs text-[#777872]">By <span className="font-semibold text-[#41433e]">{item.author}</span></p>
-              <Link href={`/blog/${item.slug}`} className="relative mt-4 block aspect-[1.45] overflow-hidden bg-[#e4e2dc]" aria-label={`Read ${item.title}`}>
+            {moreArticles.map((item) => <article key={item.slug} className="group min-w-0">
+              <Link href={`/blog/${item.slug}`} className="relative block aspect-[1.45] overflow-hidden bg-[#e4e2dc]" aria-label={`Read ${item.title}`}>
                 <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
               </Link>
-              <span className="mt-5 block h-[2px] w-12 bg-[#c96e64]" />
-              <p className="mt-3.5 text-sm leading-6 text-[#606970]">{item.description}</p>
-              <Link href={`/blog/${item.slug}`} className="mt-auto inline-flex items-center gap-2 pt-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#c76f77] transition-colors hover:text-[#9e4f59]">Read more <ArrowUpRight size={14} /></Link>
+              <div className="relative z-10 -mt-7 w-[88%] bg-white pb-1 pr-4 pt-4 sm:-mt-8 sm:pr-5 sm:pt-5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#6d747a] sm:text-[10px]">
+                  <span>{formatCategory(item.category)}</span><span aria-hidden="true">·</span><time dateTime={item.publishedAt}>{formatArticleDate(item.publishedAt)}</time>
+                </div>
+                <h3 className="mt-3 text-xl font-bold leading-[1.2] tracking-[-0.02em] text-[#162432] sm:text-2xl"><Link href={`/blog/${item.slug}`} className="transition-colors hover:text-[#c76f77]">{item.title}</Link></h3>
+                <span className="mt-4 block h-[2px] w-10 bg-[#c96e64]" />
+                <p className="mt-4 text-sm leading-6 text-[#606970]">{item.description}</p>
+                <Link href={`/blog/${item.slug}`} className="mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.17em] text-[#c76f77] transition-colors hover:text-[#9e4f59]">Read more <ArrowUpRight size={14} /></Link>
+              </div>
             </article>)}
           </div>
         </div>
