@@ -1,3 +1,15 @@
+export type BlogSectionImage = { src: string; alt: string; caption: string };
+
+export function formatArticleDate(date: string) {
+  const parsed = new Date(`${date}T12:00:00`);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(parsed);
+}
+
 export type BlogArticle = {
   slug: string;
   title: string;
@@ -11,7 +23,8 @@ export type BlogArticle = {
   contentImages: { afterSection: number; src: string; alt: string; caption: string }[];
   keywords: string[];
   intro: string;
-  sections: { heading: string; paragraphs: string[] }[];
+  closingParagraph?: string;
+  sections: { heading: string; paragraphs: string[]; images?: BlogSectionImage[] }[];
 };
 
 export const BLOG_ARTICLES: BlogArticle[] = [

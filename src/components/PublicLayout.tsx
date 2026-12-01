@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import FirebaseAnalytics from "@/components/FirebaseAnalytics";
 
 export default function PublicLayout({
   children,
@@ -21,6 +22,7 @@ export default function PublicLayout({
 
   return (
     <>
+      <FirebaseAnalytics />
       <SmoothScroll />
       <Navbar />
       <WhatsAppButton />

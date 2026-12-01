@@ -4,17 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Clock3 } from "lucide-react";
-import { BLOG_ARTICLES } from "@/data/blog";
+import { formatArticleDate, type BlogArticle } from "@/data/blog";
 
 const PAGE_SIZE = 3;
-
-function formatDate(date: string) {
-  return new Intl.DateTimeFormat("en", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date(`${date}T12:00:00`));
-}
 
 function formatCategory(category: string) {
   return category === "Construction & Project Management"
@@ -22,14 +14,14 @@ function formatCategory(category: string) {
     : category;
 }
 
-export default function BlogListing() {
+export default function BlogListing({ articles: allArticles }: { articles: BlogArticle[] }) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const featured = BLOG_ARTICLES[0];
-  const categories = ["All", ...new Set(BLOG_ARTICLES.map((article) => article.category))];
+  const featured = allArticles[0];
+  const categories = ["All", ...new Set(allArticles.map((article) => article.category))];
   const matchingArticles = selectedCategory === "All"
-    ? BLOG_ARTICLES.slice(1)
-    : BLOG_ARTICLES.filter((article) => article.category === selectedCategory);
+    ? allArticles
+    : allArticles.filter((article) => article.category === selectedCategory);
   const articles = matchingArticles.slice(0, visibleCount);
   const hasMore = visibleCount < matchingArticles.length;
 
@@ -44,7 +36,7 @@ export default function BlogListing() {
             </div>
           </div>
 
-          {selectedCategory === "All" && <article className="relative isolate min-h-[560px] overflow-hidden bg-[#292a2c] sm:min-h-[610px] lg:min-h-[640px]">
+          {selectedCategory === "All" && featured && <article className="relative isolate min-h-[560px] overflow-hidden bg-[#292a2c] sm:min-h-[610px] lg:min-h-[640px]">
             <div className="absolute inset-y-0 right-0 w-full sm:w-[58%]">
               <Image src={featured.image} alt={featured.imageAlt} fill priority sizes="(max-width: 640px) 100vw, 58vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent sm:bg-gradient-to-r sm:from-black/15 sm:via-transparent sm:to-transparent" />
@@ -52,10 +44,11 @@ export default function BlogListing() {
             <div className="absolute inset-x-4 bottom-4 top-4 flex items-center sm:inset-y-[9%] sm:left-[7%] sm:right-auto sm:w-[52%] lg:left-[9%] lg:w-[48%]">
               <div className="w-full bg-[#f8f8f7] px-6 py-8 shadow-2xl sm:min-h-[470px] sm:px-9 sm:py-10 lg:px-12 lg:py-14">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[9px] font-bold uppercase tracking-[0.18em] text-[#686a64] sm:text-[10px]">
-                  <time dateTime={featured.publishedAt}>{formatDate(featured.publishedAt)}</time><span aria-hidden="true">•</span><span>{featured.category}</span>
+                  <span>{featured.category}</span><span aria-hidden="true">•</span><time dateTime={featured.publishedAt}>{formatArticleDate(featured.publishedAt)}</time>
                 </div>
                 <span className="mt-5 block h-[2px] w-14 bg-[#c96e64]" />
                 <h2 className="mt-6 max-w-xl text-3xl font-semibold leading-[1.12] tracking-[-0.035em] sm:text-4xl lg:text-[42px]">{featured.title}</h2>
+                <p className="mt-3 text-xs text-[#777872]">By <span className="font-semibold text-[#41433e]">{featured.author}</span></p>
                 <p className="mt-5 max-w-lg text-sm leading-6 text-[#5f605d] sm:text-base sm:leading-7">{featured.description}</p>
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-black/10 pt-5">
                   <span className="flex items-center gap-2 text-xs text-[#777872]"><Clock3 size={14} />{featured.readTime}</span>
@@ -63,7 +56,6 @@ export default function BlogListing() {
                 </div>
               </div>
             </div>
-            <span className="absolute bottom-7 right-7 hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-white/80 sm:block">Featured article&nbsp;&nbsp; / &nbsp;&nbsp;01</span>
           </article>}
         </div>
       </section>
@@ -72,7 +64,9 @@ export default function BlogListing() {
         <div className="mx-auto max-w-[1720px]">
           <div className="mb-10 flex items-end justify-between border-b border-[#191a18]/15 pb-6 sm:mb-12">
             <div className="relative top-2"><p className="relative top-2 mb-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#76776f]">Browse and read the latest stuffs</p><h2 id="latest-articles" className="text-2xl font-semibold tracking-tight sm:text-3xl">LATEST STORIES</h2></div>
-            <span className="text-xs text-[#777872]">{selectedCategory === "All" ? BLOG_ARTICLES.length : matchingArticles.length} articles</span>
+            <span className="text-xs text-[#777872]">
+              {matchingArticles.length} {matchingArticles.length === 1 ? "article" : "articles"}
+            </span>
           </div>
           <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter articles by category">
             {categories.map((category) => (
@@ -92,21 +86,29 @@ export default function BlogListing() {
           </div>
           <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
             {articles.map((article, index) => (
-              <article key={article.slug} className="group min-w-0">
-                <Link href={`/blog/${article.slug}`} className="relative block aspect-[1.38] overflow-hidden bg-[#e5e3dd]" aria-label={`Read ${article.title}`}>
+              <article key={article.slug} className="group flex min-w-0 flex-col border-t border-[#191a18]/12 pt-5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#6d747a] sm:text-[10px]">
+                  <span>{formatCategory(article.category)}</span>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt)}</time>
+                </div>
+                <h3 className="mt-3 text-xl font-bold leading-[1.2] tracking-[-0.02em] text-[#162432] sm:text-[22px]">
+                  <Link href={`/blog/${article.slug}`} className="transition-colors hover:text-[#c76f77]">{article.title}</Link>
+                </h3>
+                <p className="mt-2.5 text-xs text-[#777872]">
+                  By <span className="font-semibold text-[#41433e]">{article.author}</span>
+                </p>
+                <Link href={`/blog/${article.slug}`} className="relative mt-4 block aspect-[1.45] overflow-hidden bg-[#e5e3dd]" aria-label={`Read ${article.title}`}>
                   <Image src={article.image} alt={article.imageAlt} fill priority={index < 2} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                 </Link>
-                <div className="relative z-10 -mt-7 w-[88%] bg-white pb-1 pt-4 sm:-mt-8 sm:pt-5">
-                  <h3 className="text-xl font-bold leading-[1.2] tracking-[-0.02em] text-[#162432] sm:text-[22px]"><Link href={`/blog/${article.slug}`} className="transition-colors hover:text-[#c76f77]">{article.title}</Link></h3>
-                  <div className="mt-4 flex flex-nowrap items-center gap-x-2 whitespace-nowrap text-[8px] font-bold uppercase tracking-[0.07em] text-[#6d747a] sm:text-[10px] sm:tracking-[0.1em]"><time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time><span aria-hidden="true">·</span><span>{formatCategory(article.category)}</span></div>
-                  <span className="mt-4 block h-[2px] w-10 bg-[#c96e64]" />
-                  <p className="mt-4 line-clamp-3 text-sm leading-6 text-[#606970]">{article.description}</p>
-                  <Link href={`/blog/${article.slug}`} className="mt-4 inline-flex items-center text-[10px] font-bold uppercase tracking-[0.17em] text-[#c76f77] transition-colors hover:text-[#9e4f59]">Read more</Link>
-                </div>
+                <span className="mt-5 block h-[2px] w-10 bg-[#c96e64]" />
+                <p className="mt-3.5 line-clamp-3 text-sm leading-6 text-[#606970]">{article.description}</p>
+                <Link href={`/blog/${article.slug}`} className="mt-auto inline-flex items-center pt-4 text-[10px] font-bold uppercase tracking-[0.17em] text-[#c76f77] transition-colors hover:text-[#9e4f59]">Read more</Link>
                 <span className="sr-only">Article {index + 1}</span>
               </article>
             ))}
           </div>
+          {articles.length === 0 && <p className="py-12 text-center text-sm text-[#777872]">No published articles in this category yet.</p>}
           {hasMore && <div className="mt-14 flex justify-center"><button type="button" onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, matchingArticles.length))} className="inline-flex items-center gap-3 border border-[#191a18]/25 px-6 py-4 text-[10px] font-bold uppercase tracking-[0.18em] transition-colors hover:bg-[#191a18] hover:text-white">Load more articles</button></div>}
         </div>
       </section>
