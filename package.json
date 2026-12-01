@@ -12,6 +12,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
+    "firebase": "^13.4.0",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.81.0",
     "next": "16.4.6",
@@ -26,6 +28,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.169.1"
   }
 }
