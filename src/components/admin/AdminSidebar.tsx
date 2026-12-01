@@ -45,7 +45,7 @@ export default function AdminSidebar({ open, onClose }: Props) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col border-r border-white/10 bg-[#20211f] text-white transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col border-r border-white/10 bg-[#111315] text-white transition-transform duration-300 lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -54,22 +54,22 @@ export default function AdminSidebar({ open, onClose }: Props) {
             <h2 className="text-lg font-semibold tracking-[0.12em] text-white">
               STUDIO CAVE
             </h2>
-            <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#c96e64]">
+            <p className="mt-1 text-[10px] font-medium tracking-[0.25em] text-[#6CC0DC]">
               CONTENT MANAGEMENT
             </p>
           </div>
 
           <button
             onClick={onClose}
-            className="text-white/75 transition hover:text-[#c96e64] lg:hidden"
+            className="text-white/75 hover:text-[#F6C054] lg:hidden"
             aria-label="Close menu"
           >
             <X size={20} />
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1.5 overflow-y-auto px-4 py-7">
-          <p className="mb-4 px-3 text-[10px] font-semibold tracking-[0.2em] text-white/45">
+        <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-7">
+          <p className="mb-4 px-3 text-[10px] font-semibold tracking-[0.2em] text-white/40">
             MAIN MENU
           </p>
 
@@ -81,14 +81,17 @@ export default function AdminSidebar({ open, onClose }: Props) {
                 key={href}
                 href={href}
                 onClick={onClose}
-                className={`flex items-center gap-3 border-l-2 px-3.5 py-3 text-sm transition ${
+                className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm transition ${
                   active
-                    ? "border-[#c96e64] bg-[#f5f4f0] font-semibold text-[#191a18]"
-                    : "border-transparent text-white/75 hover:bg-white/6 hover:text-white"
+                    ? "bg-white font-semibold text-[#111315] shadow-[0_12px_24px_-14px_rgba(0,0,0,0.6)]"
+                    : "text-white/75 hover:bg-white/8 hover:text-white"
                 }`}
               >
-                <Icon size={18} className={active ? "text-[#c96e64]" : undefined} />
+                <Icon size={18} className={active ? "text-[#0E6B8A]" : undefined} />
                 {label}
+                {active && (
+                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#E38D2C]" aria-hidden="true" />
+                )}
               </Link>
             );
           })}
@@ -97,7 +100,7 @@ export default function AdminSidebar({ open, onClose }: Props) {
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-3 border-l-2 border-transparent px-3.5 py-3 text-sm text-white/75 transition hover:bg-white/6 hover:text-[#c96e64]"
+            className="flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm text-white/75 hover:bg-white/8 hover:text-[#F6C054]"
           >
             <ExternalLink size={18} />
             View Website
@@ -107,7 +110,7 @@ export default function AdminSidebar({ open, onClose }: Props) {
         <div className="border-t border-white/10 p-4">
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 px-3.5 py-3 text-sm text-white/75 transition hover:bg-white/6 hover:text-[#c96e64]"
+            className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-sm text-white/75 transition hover:bg-white/8 hover:text-[#F6C054]"
           >
             <LogOut size={18} />
             Logout

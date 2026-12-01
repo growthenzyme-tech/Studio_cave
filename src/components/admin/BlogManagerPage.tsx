@@ -45,6 +45,6 @@ export default function BlogManagerPage({ view, editSlug }: BlogManagerPageProps
     };
   }, [router]);
 
-  if (loading) return <div className="flex min-h-40 items-center justify-center" role="status" aria-label="Loading"><span className="h-6 w-6 animate-spin rounded-full border-2 border-[#e5e3dd] border-t-[#c96e64]" /></div>;
+  if (loading) return <div className="flex min-h-40 items-center justify-center" role="status" aria-label="Loading"><span className="h-6 w-6 animate-spin rounded-full border-2 border-[#D7E3EA] border-t-[#0E6B8A]" /></div>;
   return <BlogManager adminUid={adminUid} view={view} editSlug={editSlug} />;
 }

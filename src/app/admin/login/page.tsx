@@ -61,40 +61,40 @@ export default function AdminLogin() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#20211f] px-5">
+    <main className="flex min-h-screen items-center justify-center bg-[#F7F6F3] bg-[radial-gradient(circle_at_88%_12%,rgba(246,192,84,0.42),transparent_44%),radial-gradient(circle_at_12%_86%,rgba(47,127,160,0.34),transparent_48%),linear-gradient(180deg,#FAF8F4_0%,#EEF3F6_100%)] px-5">
       <form
         onSubmit={handleLogin}
-        className="w-full max-w-md border border-[#191a18]/12 bg-white p-8 shadow-2xl sm:p-10"
+        className="w-full max-w-md rounded-3xl border border-white/80 bg-white/90 p-8 shadow-[0_28px_60px_-34px_rgba(11,94,125,0.35)] backdrop-blur-md"
       >
-        <p className="mb-3 inline-flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#6d747a]">
-          <span className="h-[2px] w-6 bg-[#c96e64]" aria-hidden="true" />
+        <p className="mb-2 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#0E6B8A]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E38D2C]" aria-hidden="true" />
           Content Management
         </p>
-        <h1 className="mb-2 text-2xl font-bold tracking-[-0.02em] text-[#162432]">
+        <h1 className="mb-2 text-2xl font-semibold text-[#111315]">
           Studio Cave Admin
         </h1>
 
-        <p className="mb-8 text-sm text-[#606970]">
+        <p className="mb-8 text-sm text-[#6E737D]">
           Sign in to manage your blog content.
         </p>
 
-        <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#191a18]">Email</label>
+        <label className="mb-2 block text-xs font-semibold text-[#111315]">Email</label>
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mb-5 w-full border border-[#191a18]/20 bg-white p-3 text-sm text-[#191a18] outline-none transition focus:border-[#c96e64]"
+          className="mb-5 w-full rounded-xl border border-[#DCE2E8] bg-white p-3 text-sm text-[#111315] outline-none transition focus:border-[#0E6B8A] focus:ring-2 focus:ring-[#0E6B8A]/20"
           placeholder="Admin email"
         />
 
-        <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#191a18]">Password</label>
+        <label className="mb-2 block text-xs font-semibold text-[#111315]">Password</label>
         <input
           type="password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mb-5 w-full border border-[#191a18]/20 bg-white p-3 text-sm text-[#191a18] outline-none transition focus:border-[#c96e64]"
+          className="mb-5 w-full rounded-xl border border-[#DCE2E8] bg-white p-3 text-sm text-[#111315] outline-none transition focus:border-[#0E6B8A] focus:ring-2 focus:ring-[#0E6B8A]/20"
           placeholder="Password"
         />
 
@@ -102,22 +102,22 @@ export default function AdminLogin() {
           type="button"
           onClick={() => void handlePasswordReset()}
           disabled={resetting}
-          className="-mt-1 mb-5 text-xs font-bold uppercase tracking-[0.12em] text-[#c76f77] transition-colors hover:text-[#9e4f59] disabled:opacity-60"
+          className="-mt-2 mb-5 text-sm font-medium text-[#0E6B8A] hover:underline disabled:opacity-60"
         >
           {resetting ? "Sending reset email…" : "Forgot password?"}
         </button>
 
         {error && (
-          <p className="mb-4 border border-[#e5c8c5] bg-[#fbefed] p-3 text-sm text-[#99443d]">{error}</p>
+          <p className="mb-4 rounded-xl bg-[#fbefed] p-3 text-sm text-[#99443d]">{error}</p>
         )}
         {notice && (
-          <p role="status" className="mb-4 border border-[#c96e64]/35 bg-[#fdf5f4] p-3 text-sm text-[#9e4f59]">{notice}</p>
+          <p role="status" className="mb-4 rounded-xl bg-[#E6F3F8] p-3 text-sm text-[#0B5E7D]">{notice}</p>
         )}
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#191a18] p-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#c96e64] disabled:opacity-60"
+          className="w-full rounded-full bg-[#111315] p-3 font-semibold text-white shadow-[0_14px_28px_-18px_rgba(17,19,21,0.85)] transition hover:bg-[#0B5E7D] disabled:opacity-60"
         >
           {loading ? "Signing in..." : "Sign In"}
         </button>
