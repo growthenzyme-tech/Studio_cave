@@ -112,7 +112,7 @@ export default function BlogListing({ articles: allArticles }: { articles: BlogA
         </div>
       </section>
 
-      <section className="bg-[#20211f] px-5 py-16 text-white sm:px-8 sm:py-20">
+      <section id="blog-cta" className="bg-[#20211f] px-5 py-16 text-white sm:px-8 sm:py-20">
         <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-7 sm:flex-row sm:items-end">
           <div><p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55">Planning a project?</p><h2 className="max-w-2xl text-3xl font-medium leading-tight tracking-[-0.03em] sm:text-4xl">Let’s turn your ideas into a space that works.</h2></div>
           <Link href="/#contact" className="inline-flex w-fit items-center border border-white/35 px-5 py-4 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors hover:bg-white hover:text-[#20211f]">Talk to Studio Cave</Link>

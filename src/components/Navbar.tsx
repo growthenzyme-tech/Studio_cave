@@ -17,7 +17,10 @@ type SectionTheme =
   | "faq-light"
   | "contact"
   | "footer"
-  | "blog";
+  | "blog-top"
+  | "blog"
+  | "blog-light"
+  | "blog-dark";
 
 const SECTION_NAV_STYLES: Record<
   SectionTheme,
@@ -77,10 +80,24 @@ const SECTION_NAV_STYLES: Record<
       "border-b border-white/12 bg-[#111111]/92 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
     drawer: "bg-[#111111]/95",
   },
+  "blog-top": {
+    header: "border-b border-transparent bg-transparent",
+    drawer: "bg-[#f5f4f0]/98",
+  },
   blog: {
     header:
       "border-b border-[#171815]/10 bg-[#f5f4f0]/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
     drawer: "bg-[#f5f4f0]/98",
+  },
+  "blog-light": {
+    header:
+      "border-b border-[#171815]/10 bg-white/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
+    drawer: "bg-white/95",
+  },
+  "blog-dark": {
+    header:
+      "border-b border-white/12 bg-[#20211f]/92 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
+    drawer: "bg-[#20211f]/95",
   },
 };
 
@@ -94,11 +111,34 @@ export default function Navbar() {
     let lastScrollY = window.scrollY;
 
     const resolveSectionTheme = (scrollY: number): SectionTheme => {
-      if (pathname.startsWith("/blog")) return "blog";
-      if (scrollY <= 24) return "hero-top";
-
       const probeY = 72;
       const footerEl = document.getElementById("footer");
+
+      if (pathname.startsWith("/blog")) {
+        if (footerEl && footerEl.getBoundingClientRect().top <= probeY) {
+          return "footer";
+        }
+
+        const blogCtaEl = document.getElementById("blog-cta");
+        if (blogCtaEl && blogCtaEl.getBoundingClientRect().top <= probeY) {
+          return "blog-dark";
+        }
+
+        const blogWhiteSection = document.querySelector<HTMLElement>(
+          'section[aria-labelledby="latest-articles"], section[aria-labelledby="more-articles"]'
+        );
+        if (
+          blogWhiteSection &&
+          blogWhiteSection.getBoundingClientRect().top <= probeY
+        ) {
+          return "blog-light";
+        }
+
+        return scrollY <= 24 ? "blog-top" : "blog";
+      }
+
+      if (scrollY <= 24) return "hero-top";
+
       if (footerEl && footerEl.getBoundingClientRect().top <= probeY) {
         return "footer";
       }
@@ -186,12 +226,18 @@ export default function Navbar() {
   ];
 
   const activeTheme: SectionTheme =
-    menuOpen && sectionTheme === "hero-top" ? "hero" : sectionTheme;
+    menuOpen && sectionTheme === "hero-top"
+      ? "hero"
+      : menuOpen && sectionTheme === "blog-top"
+        ? "blog"
+        : sectionTheme;
   const activeStyle = SECTION_NAV_STYLES[activeTheme];
-  const isCompact = activeTheme !== "hero-top" || menuOpen;
+  const isCompact =
+    (activeTheme !== "hero-top" && activeTheme !== "blog-top") || menuOpen;
   const isDarkTheme =
     activeTheme === "services" ||
     activeTheme === "faq-dark" ||
+    activeTheme === "blog-dark" ||
     activeTheme === "footer";
 
   return (
