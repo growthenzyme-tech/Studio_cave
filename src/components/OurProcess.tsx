@@ -1,8 +1,6 @@
-
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -100,28 +98,16 @@ const OurProcess = () => {
         <div className="process-stage grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-10 lg:gap-16">
 
           {/* LEFT — NUMBER AND IMAGE */}
-          <div className="relative min-h-[420px] md:min-h-[580px]">
+          <div className="process-left relative min-h-[420px] md:min-h-[580px]">
 
             {/* Giant background number */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]"
+              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-transparent md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]" style={{ backgroundColor: "#E8DFCC", backgroundImage: 'url("/images/Initial%20Consultation.png")', backgroundSize: "cover", backgroundPosition: "center", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}
             >
               01
             </div>
 
-            {/* Architectural image */}
-            <div className="absolute left-0 top-[140px] z-10 w-[95%] md:top-[190px] md:w-full">
-   <div className=" process-left relative aspect-[4/3] w-full overflow-hidden">
-  <Image
-    src="/images/Initial%20Consultation.png"
-    alt="Initial Consultation"
-    fill
-    className="object-cover"
-    priority
-  />
-</div>
-            </div>
 
           </div>
 
@@ -205,22 +191,11 @@ const OurProcess = () => {
             {/* Giant background number */}
             <div
               aria-hidden="true"
-            className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-right-8 md:-top-12 md:text-[440px] lg:-right-10 lg:text-[540px]"
+            className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-transparent md:-right-8 md:-top-12 md:text-[440px] lg:-right-10 lg:text-[540px]" style={{ backgroundColor: "#E8DFCC", backgroundImage: 'url("/images/Concept&Planning.png")', backgroundSize: "cover", backgroundPosition: "center", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}
             >
               02
             </div>
 
-            {/* Architectural image */}
-        <div className="absolute right-5 top-[140px] z-10 w-[95%] md:right-8 md:top-[190px] md:w-full">
-         <div className="relative aspect-[4/3] w-full overflow-hidden">
-  <Image
-    src="/images/Concept&Planning.png"
-    alt="Concept and Planning"
-    fill
-    className="object-cover"
-  />
-</div>
-            </div>
 
           </div>
 
@@ -235,21 +210,11 @@ const OurProcess = () => {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]"
+              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-transparent md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]" style={{ backgroundColor: "#E8DFCC", backgroundImage: 'url("/images/Design%20Development.png")', backgroundSize: "cover", backgroundPosition: "center", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}
             >
               03
             </div>
 
-         <div className="absolute left-0 top-[140px] z-10 w-[95%] md:top-[190px] md:w-full">
-        <div className="relative aspect-[4/3] w-full overflow-hidden">
-  <Image
-    src="/images/Design%20Development.png"
-    alt="Design Development"
-    fill
-    className="object-cover"
-  />
-</div>
-            </div>
 
           </div>
 
@@ -329,21 +294,11 @@ const OurProcess = () => {
 
             <div
               aria-hidden="true"
-className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-right-8 md:-top-12 md:text-[440px] lg:-right-10 lg:text-[540px]"
+className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-transparent md:-right-8 md:-top-12 md:text-[440px] lg:-right-10 lg:text-[540px]" style={{ backgroundColor: "#E8DFCC", backgroundImage: 'url("/images/Project%20Execution.png")', backgroundSize: "cover", backgroundPosition: "center", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}
             >
               04
             </div>
 
-            <div className="absolute right-5 top-[140px] z-10 w-[95%] md:right-8 md:top-[190px] md:w-full">
-         <div className="relative aspect-[4/3] w-full overflow-hidden">
-  <Image
-    src="/images/Project%20Execution.png"
-    alt="Project Execution"
-    fill
-    className="object-cover"
-  />
-</div>
-            </div>
 
           </div>
 
@@ -357,21 +312,11 @@ className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[30
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]"
+              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-transparent md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]" style={{ backgroundColor: "#E8DFCC", backgroundImage: 'url("/images/Final%20Handover.png")', backgroundSize: "cover", backgroundPosition: "center", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}
             >
               05
             </div>
 
-          <div className="absolute left-0 top-[140px] z-10 w-[95%] md:top-[190px] md:w-full">
-       <div className="relative aspect-[4/3] w-full overflow-hidden">
-  <Image
-    src="/images/Final%20Handover.png"
-    alt="Final Handover"
-    fill
-    className="object-cover"
-  />
-</div>
-            </div>
 
           </div>
 
