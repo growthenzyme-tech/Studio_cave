@@ -452,13 +452,13 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
       <section className={`space-y-5 ${view === "editor" ? "hidden" : ""}`}>
         {view !== "list" && <div className="grid gap-4 sm:grid-cols-3">
           {[
-            ["Total posts", posts.length, "border-white/35 bg-[radial-gradient(circle_at_12%_88%,rgba(184,102,20,0.88),transparent_48%),radial-gradient(circle_at_80%_18%,rgba(104,182,214,0.82),transparent_52%),linear-gradient(135deg,#2F7FA0_0%,#0B5E7D_58%,#084D68_100%)] text-white shadow-[0_20px_38px_-26px_rgba(11,94,125,0.6)]", "text-white", "text-white/80", "bg-[#F6C054]"],
-            ["Published", publishedCount, "border-white/85 bg-white/90 text-[#111315] backdrop-blur-md shadow-[0_18px_36px_-28px_rgba(17,19,21,0.22)]", "text-[#0B5E7D]", "text-[#6E737D]", "bg-[#0E6B8A]"],
-            ["Drafts", posts.length - publishedCount, "border-white/85 bg-white/90 text-[#111315] backdrop-blur-md shadow-[0_18px_36px_-28px_rgba(17,19,21,0.22)]", "text-[#111315]", "text-[#6E737D]", "bg-[#E38D2C]"],
-          ].map(([label, count, cardStyle, countStyle, labelStyle, dotStyle]) => (
-            <div key={String(label)} className={`rounded-3xl border p-5 ${cardStyle}`}>
+            ["Total posts", posts.length, "text-[#111315]", "bg-[#111315]"],
+            ["Published", publishedCount, "text-[#0B5E7D]", "bg-[#0E6B8A]"],
+            ["Drafts", posts.length - publishedCount, "text-[#111315]", "bg-[#E38D2C]"],
+          ].map(([label, count, countStyle, dotStyle]) => (
+            <div key={String(label)} className="rounded-3xl border border-white/85 bg-white/90 p-5 text-[#111315] shadow-[0_18px_36px_-28px_rgba(17,19,21,0.22)] backdrop-blur-md">
               <div className="flex items-center justify-between">
-                <p className={`text-sm font-medium ${labelStyle}`}>{label}</p>
+                <p className="text-sm font-medium text-[#6E737D]">{label}</p>
                 <span className={`h-2 w-2 rounded-full ${dotStyle}`} aria-hidden="true" />
               </div>
               <p className={`mt-2 text-3xl font-semibold ${countStyle}`}>{count}</p>
