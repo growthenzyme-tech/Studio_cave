@@ -2,7 +2,7 @@
 "use client";
 
 export default function WhatsAppButton() {
-  const phoneNumber = "91XXXXXXXXXX";
+  const phoneNumber = "918056281456";
   const message = "Hello Studio Cave, I would like to know more about your services.";
 
   const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;

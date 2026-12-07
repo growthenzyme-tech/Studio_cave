@@ -62,8 +62,8 @@ const SECTION_NAV_STYLES: Record<
   },
   "faq-dark": {
     header:
-      "border-b border-[#171815]/10 bg-sand/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
-    drawer: "bg-sand/95",
+      "border-b border-[#171815]/10 bg-ivory/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-ivory/95",
   },
   "faq-light": {
     header:

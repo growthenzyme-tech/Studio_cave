@@ -525,7 +525,7 @@ useEffect(() => {
 
 <div className="hero-support-reveal">
   <a
-    href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+    href="https://wa.me/918056281456?text=Hello%20Studio%20Cave%2C%20I%20would%20like%20to%20book%20a%20free%20consultation."
     target="_blank"
     rel="noopener noreferrer"
     className="consultation-btn -ml-2 mr-auto mt-5 md:mt-9"

@@ -23,8 +23,13 @@ export const STUDIO_CONTACT_INFO = {
   },
   phone: {
     label: "Phone",
-    display: "+91 80 4123 7890",
-    href: "tel:+918041237890",
+    display: "+91 80562 81456",
+    href: "tel:+918056281456",
+  },
+  whatsapp: {
+    number: "918056281456",
+    consultationHref:
+      "https://wa.me/918056281456?text=Hello%20Studio%20Cave%2C%20I%20would%20like%20to%20book%20a%20free%20consultation.",
   },
   email: {
     label: "Email",
