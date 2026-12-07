@@ -112,3 +112,133 @@ body {
     animation: none;
   }
 }
+
+
+
+/* Consultation button */
+
+.consultation-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 9999px;
+  background: #000;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.3s ease;
+}
+
+.consultation-btn:hover {
+  background: #111;
+}
+
+/* Text rollover */
+
+.consultation-btn-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 24px;
+  overflow: hidden;
+}
+
+.consultation-btn-label {
+  display: block;
+  flex-shrink: 0;
+  height: 24px;
+  line-height: 24px;
+  white-space: nowrap;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.consultation-btn:hover .consultation-btn-label {
+  transform: translateY(-100%);
+}
+
+/* Animated border */
+
+
+/* Smooth, soft animated border */
+
+
+/* Smooth, soft animated border */
+
+.consultation-btn-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  opacity: 0;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.08) 180deg,
+    rgba(255, 255, 255, 0.95) 270deg,
+    rgba(255, 255, 255, 0.08) 330deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
+  transition: opacity 0.4s ease;
+}
+
+
+
+
+
+/* Soft light sweep inside the button */
+
+.consultation-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.consultation-btn:hover::before {
+  animation: consultationLightSweep 1.2s ease forwards;
+}
+
+@keyframes consultationLightSweep {
+  from {
+    left: -120%;
+  }
+
+  to {
+    left: 150%;
+  }
+}
+
+/* Keep the text above the light */
+
+.consultation-btn-text {
+  position: relative;
+  z-index: 1;
+}

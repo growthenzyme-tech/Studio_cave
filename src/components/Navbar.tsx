@@ -283,7 +283,7 @@ export default function Navbar() {
             : "bg-[#171815] text-white hover:bg-[#45483d]"
             }`}
         >
-          Get in
+          Get in Touch
           <ArrowUpRight size={16} />
         </Link>
 

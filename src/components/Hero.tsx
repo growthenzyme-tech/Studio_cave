@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-
+import gsap from "gsap";
 const BUILDING = "/images/building.png";
 // BUILDING IMAGE SETTINGS — adjust these when changing the image
 const BUILDING_SETTINGS = {
@@ -313,7 +313,47 @@ const windowIn = ease(
 
   // fade to white
   const whiteOut = ease(range(p, 0.98, 1)); // tiny safety fade only at the very end
+useEffect(() => {
+  const button = document.querySelector(".consultation-btn");
+  const border = button?.querySelector(".consultation-btn-border");
 
+  if (!button || !border) return;
+
+  const ctx = gsap.context(() => {
+    gsap.set(border, {
+      rotate: 0,
+    });
+
+    const handleEnter = () => {
+      gsap.to(border, {
+        rotate: 360,
+        duration: 2,
+        repeat: -1,
+        ease: "none",
+      });
+    };
+
+    const handleLeave = () => {
+      gsap.killTweensOf(border);
+
+      gsap.to(border, {
+        rotate: 0,
+        duration: 0.5,
+        ease: "power2.out",
+      });
+    };
+
+    button.addEventListener("mouseenter", handleEnter);
+    button.addEventListener("mouseleave", handleLeave);
+
+    return () => {
+      button.removeEventListener("mouseenter", handleEnter);
+      button.removeEventListener("mouseleave", handleLeave);
+    };
+  }, button);
+
+  return () => ctx.revert();
+}, []);
   return (
     // tall wrapper = scroll distance for the animation
     <div ref={wrapRef} id="home" className="relative h-[400vh] md:h-[550vh]">
@@ -480,19 +520,31 @@ const windowIn = ease(
       pointerEvents: textOut > 0.6 ? "none" : "auto",
     }}
   >
+
+
+
 <div className="hero-support-reveal">
-  <p
-    style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-    className="mx-auto mt-5 max-w-3xl text-[1.25rem] font-medium leading-[32px] md:mt-9"
+  <a
+    href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="consultation-btn -ml-2 mr-auto mt-5 md:mt-9"
   >
-    <span className="text-[#252923]">
-      Transforming ideas into exceptional spaces
-    </span>{" "}
-    <span className="text-[#78858A]">
-      through architecture, interior design, construction and turnkey solutions.
+    <span className="consultation-btn-text">
+      <span className="consultation-btn-label">
+        Get a Free Consultation
+      </span>
+      <span className="consultation-btn-label" aria-hidden="true">
+        Get a Free Consultation
+      </span>
     </span>
-  </p>
+
+    <span className="consultation-btn-light" aria-hidden="true" />
+  </a>
 </div>
+
+
+
   </div>
 </div>
 
