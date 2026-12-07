@@ -64,7 +64,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const relatedArticles = sameCategoryArticles.slice(0, 3);
 
   return <>
-    <main className="bg-[#f5f4f0] text-[#191a18]">
+    <main className="bg-ivory text-[#191a18]">
       <article>
         <header className="pb-0 pt-32 sm:pt-40">
           <div className="mx-auto max-w-[1180px] px-5 sm:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-20">
@@ -181,7 +181,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </div>
       </article>
 
-      <section className="bg-white px-5 py-14 sm:px-8 sm:py-20" aria-labelledby="more-articles">
+      <section className="bg-sand px-5 py-14 sm:px-8 sm:py-20" aria-labelledby="more-articles">
         <div className="mx-auto max-w-[1180px]">
           <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-4"><div><p className="mb-2 text-[9px] font-bold uppercase tracking-[0.19em] text-[#777872]">Keep exploring</p><h2 id="more-articles" className="text-2xl font-semibold tracking-tight">More from the journal</h2></div><Link href="/blog" className="hidden items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] sm:inline-flex">All articles <ArrowUpRight size={14} /></Link></div>
           <div className="grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-x-8 lg:gap-x-12">

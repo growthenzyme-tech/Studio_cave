@@ -69,21 +69,15 @@ const OurProcess = () => {
    <section
   ref={sectionRef}
   id="process"
-  className="relative w-full overflow-hidden bg-[#050505] text-white"
+  className="relative w-full overflow-hidden bg-sand text-[#171815]"
 >
       {/* Section introduction */}
-      <div className="mx-auto w-full px-6 pt-28 pb-16 md:px-12 lg:px-20">
-        <p className="mb-5 text-xs uppercase tracking-[0.35em] text-white/50">
-          Studio Cave — How We Work
+      <div className="mx-auto w-full px-6 pt-8 pb-6 md:px-12 lg:px-20">
+        <p className="mb-5 font-[family-name:var(--font-playfair)] text-2xl sm:text-[1.75rem] md:text-3xl font-normal uppercase tracking-[0.06em] text-[#191919]">
+          OUR PROCESS
         </p>
 
-        <h2 className="max-w-4xl text-5xl font-bold uppercase leading-[0.95] tracking-tight md:text-7xl lg:text-8xl">
-          Our
-          <br />
-    Process<span className="text-white">.</span>
-        </h2>
-
-        <p className="mt-8 max-w-xl text-sm leading-7 text-white/55 md:text-base">
+        <p className="max-w-xl text-sm leading-7 text-[#171815]/65 md:text-base">
           From the first conversation to the final handover,
           every project follows a thoughtful process shaped
           around creativity, precision and purpose.
@@ -105,7 +99,7 @@ const OurProcess = () => {
             {/* Giant background number */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]"
+              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#B4A08C]/70 md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]"
             >
               01
             </div>
@@ -129,13 +123,13 @@ const OurProcess = () => {
 {/* RIGHT — STAGE HEADING AND DESCRIPTION */}
 <div className="process-right relative z-20 md:pl-6 lg:pl-12 md:-translate-y-8 lg:-translate-y-12">
 
-  <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-white/50">
+  <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#171815]/55">
     Stage 01 — Discover
   </p>
 
   <h3
     style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-    className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-white md:text-6xl lg:text-7xl"
+    className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-[#171815] md:text-6xl lg:text-7xl"
   >
     Initial
     <br />
@@ -144,13 +138,13 @@ const OurProcess = () => {
 
   {/* Description */}
   <div className="mt-8 max-w-md">
-    <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#C7F23A]">
+    <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#65503E]">
       Understanding the Vision
     </p>
 
     <p
       style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-      className="text-base font-medium leading-8 text-white/65"
+      className="text-base font-medium leading-8 text-[#171815]/70"
     >
       Understanding your vision, site context, lifestyle needs,
       and project goals. Every great space begins with a
@@ -169,13 +163,13 @@ const OurProcess = () => {
           {/* LEFT — STAGE HEADING AND DESCRIPTION */}
        <div className=" process-left relative z-20 md:pr-6 lg:pr-12 md:-translate-y-8 lg:-translate-y-12">
 
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-white/50">
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#171815]/55">
               Stage 02 — Develop
             </p>
 
             <h3
               style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-              className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-white md:text-6xl lg:text-7xl"
+              className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-[#171815] md:text-6xl lg:text-7xl"
             >
               Concept
               <br />
@@ -183,13 +177,13 @@ const OurProcess = () => {
             </h3>
 
             <div className="mt-8 max-w-md">
-              <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#C7F23A]">
+              <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#65503E]">
                 Shaping the Direction
               </p>
 
               <p
                 style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-                className="text-base font-medium leading-8 text-white/65"
+                className="text-base font-medium leading-8 text-[#171815]/70"
               >
                 Transforming the initial vision into a clear design direction.
                 We explore concepts, spatial possibilities, materials and
@@ -205,7 +199,7 @@ const OurProcess = () => {
             {/* Giant background number */}
             <div
               aria-hidden="true"
-            className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-right-8 md:-top-12 md:text-[440px] lg:-right-10 lg:text-[540px]"
+            className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#B4A08C]/70 md:-right-8 md:-top-12 md:text-[440px] lg:-right-10 lg:text-[540px]"
             >
               02
             </div>
@@ -235,7 +229,7 @@ const OurProcess = () => {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]"
+              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#B4A08C]/70 md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]"
             >
               03
             </div>
@@ -256,13 +250,13 @@ const OurProcess = () => {
           {/* RIGHT — HEADING AND DESCRIPTION */}
           <div className="process-right relative z-20 md:pl-6 lg:pl-12 md:-translate-y-8 lg:-translate-y-12">
 
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-white/50">
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#171815]/55">
               Stage 03 — Refine
             </p>
 
             <h3
               style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-              className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-white md:text-6xl lg:text-7xl"
+              className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-[#171815] md:text-6xl lg:text-7xl"
             >
               Design
               <br />
@@ -270,13 +264,13 @@ const OurProcess = () => {
             </h3>
 
             <div className="mt-8 max-w-md">
-              <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#C7F23A]">
+              <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#65503E]">
                 Bringing Ideas to Life
               </p>
 
               <p
                 style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-                className="text-base font-medium leading-8 text-white/65"
+                className="text-base font-medium leading-8 text-[#171815]/70"
               >
                 Developing the selected concept into detailed designs.
                 We refine layouts, materials, finishes and architectural
@@ -294,13 +288,13 @@ const OurProcess = () => {
           {/* LEFT — HEADING AND DESCRIPTION */}
        <div className="process-left relative z-20 md:pr-6 lg:pr-12 md:-translate-y-8 lg:-translate-y-12">
 
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-white/50">
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#171815]/55">
               Stage 04 — Build
             </p>
 
             <h3
               style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-              className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-white md:text-6xl lg:text-7xl"
+              className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-[#171815] md:text-6xl lg:text-7xl"
             >
               Project
               <br />
@@ -308,13 +302,13 @@ const OurProcess = () => {
             </h3>
 
             <div className="mt-8 max-w-md">
-              <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#C7F23A]">
+              <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#65503E]">
                 From Design to Reality
               </p>
 
               <p
                 style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-                className="text-base font-medium leading-8 text-white/65"
+                className="text-base font-medium leading-8 text-[#171815]/70"
               >
                 Bringing the design to life through careful coordination
                 and execution. We oversee the process, maintain quality
@@ -329,7 +323,7 @@ const OurProcess = () => {
 
             <div
               aria-hidden="true"
-className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-right-8 md:-top-12 md:text-[440px] lg:-right-10 lg:text-[540px]"
+className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#B4A08C]/70 md:-right-8 md:-top-12 md:text-[440px] lg:-right-10 lg:text-[540px]"
             >
               04
             </div>
@@ -357,7 +351,7 @@ className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[30
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#E8DFCC] md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]"
+              className="pointer-events-none absolute -left-5 -top-8 z-0 select-none text-[300px] font-black leading-none tracking-[-0.1em] text-[#B4A08C]/70 md:-left-8 md:-top-12 md:text-[440px] lg:-left-10 lg:text-[540px]"
             >
               05
             </div>
@@ -378,13 +372,13 @@ className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[30
           {/* RIGHT — HEADING AND DESCRIPTION */}
   <div className="process-right relative z-20 md:pl-6 lg:pl-12 md:-translate-y-8 lg:-translate-y-12">
 
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-white/50">
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#171815]/55">
               Stage 05 — Complete
             </p>
 
             <h3
               style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-              className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-white md:text-6xl lg:text-7xl"
+              className="text-5xl font-bold uppercase leading-[1.05] tracking-[-0.04em] text-[#171815] md:text-6xl lg:text-7xl"
             >
               Final
               <br />
@@ -392,13 +386,13 @@ className="pointer-events-none absolute -right-5 -top-8 z-0 select-none text-[30
             </h3>
 
             <div className="mt-8 max-w-md">
-              <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#C7F23A]">
+              <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#65503E]">
                 The Space Is Yours
               </p>
 
               <p
                 style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-                className="text-base font-medium leading-8 text-white/65"
+                className="text-base font-medium leading-8 text-[#171815]/70"
               >
                 Completing the project with a final review and handover.
                 Every detail is checked before we present you with a

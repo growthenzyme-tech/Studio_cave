@@ -1,22 +1,44 @@
+export interface FeaturedFilm {
+  /** Any standard YouTube share, watch, shorts, or embed URL. */
+  youtubeUrl: string;
+  title: string;
+}
+
 export interface FeaturedVideoConfig {
-  /** Replace this single URL with any standard YouTube share, watch, shorts, or embed URL. */
+  /** Primary film used by the About section (one video + description). */
   youtubeUrl: string;
   eyebrow: string;
   title: string;
   titleAccent?: string;
+  /** Showcase strip: three films rendered side by side on desktop. */
+  films: FeaturedFilm[];
 }
 
 export const FEATURED_VIDEO: FeaturedVideoConfig = {
   youtubeUrl: "https://youtu.be/xkvjBSUiRIE?si=744sDLnwKHTn9O8l",
-  eyebrow: "FEATURED FILM",
+  eyebrow: "FEATURED FILMS",
   title: "Architecture Experienced In Motion.",
   titleAccent: "In Motion.",
+  films: [
+    {
+      youtubeUrl: "https://youtu.be/xkvjBSUiRIE?si=744sDLnwKHTn9O8l",
+      title: "Architecture Experienced In Motion.",
+    },
+    {
+      youtubeUrl: "https://youtu.be/xkvjBSUiRIE?si=744sDLnwKHTn9O8l",
+      title: "Featured Film 2",
+    },
+    {
+      youtubeUrl: "https://youtu.be/xkvjBSUiRIE?si=744sDLnwKHTn9O8l",
+      title: "Featured Film 3",
+    },
+  ],
 };
 
 /**
  * Extracts an 11-character YouTube video ID from share links (`youtu.be/...`),
- * watch links (`youtube.com/watch?v=...`), `/embed/`, `/shorts/`, `/live/`,
- * or raw IDs so changing `FEATURED_VIDEO.youtubeUrl` is always one line.
+ * `youtube.com/watch?v=...`, `/embed/`, `/shorts/`, `/live/`, or raw IDs
+ * so changing a film URL is always one line.
  */
 export function extractYouTubeVideoId(input: string): string | null {
   const trimmed = input.trim();

@@ -14,6 +14,11 @@ export interface ServiceCategory {
   image: string;
   imageAlt: string;
   introLabel: string;
+  /**
+   * Horizontal project workflow stage names (initiation → completion).
+   * Client-final for all services.
+   */
+  workflow: string[];
   subServices: SubServiceItem[];
 }
 
@@ -28,6 +33,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt:
       "Contemporary architectural residence with warm travertine stone, charcoal louvers, and timber soffit",
     introLabel: "ARCHITECTURAL SERVICES",
+    workflow: [
+      "Project Consultation",
+      "Location Assessment",
+      "Concept Design",
+      "Designs Development",
+      "Technical Documentation",
+      "Project Handover",
+    ],
     subServices: [
       {
         number: "01",
@@ -86,6 +99,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt:
       "Minimalist luxury interior featuring warm oak paneling, travertine stone table, and natural light",
     introLabel: "INTERIOR SERVICES",
+    workflow: [
+      "Project Discovery",
+      "Location Planning",
+      "Concept Development",
+      "3D Design Visualization",
+      "Material Selection",
+      "Final Design Handover",
+    ],
     subServices: [
       {
         number: "01",
@@ -144,6 +165,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt:
       "Architectural construction in progress showing fair-faced concrete columns, steel beams, and timber ceiling",
     introLabel: "CONSTRUCTION SERVICES",
+    workflow: [
+      "Project Consultation",
+      "Location Assessment",
+      "Planning & Estimation",
+      "Design & Approvals",
+      "Construction Execution",
+      "Quality Inspection",
+    ],
     subServices: [
       {
         number: "01",
@@ -202,6 +231,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt:
       "Completed modern residence terrace and warm illuminated living pavilion at golden hour",
     introLabel: "TURNKEY DELIVERY",
+    workflow: [
+      "Project Discussion",
+      "Requirement & Site Analysis",
+      "Concept Development",
+      "Design & Budgeting",
+      "Material Selection",
+      "Inspection & Handover",
+    ],
     subServices: [
       {
         number: "01",

@@ -21,30 +21,17 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-label="Frequently Asked Questions"
-      className="relative z-40 w-full scroll-mt-16 overflow-x-clip bg-[#f8f5f0] font-sans text-[#171815] md:scroll-mt-20"
+      className="relative z-40 w-full scroll-mt-16 overflow-x-clip bg-ivory font-sans text-[#171815] md:scroll-mt-20"
     >
-      {/* 1. DARK ARCHITECTURAL HEADER BAND */}
+      {/* 1. WARM SAND EDITORIAL HEADER BAND */}
       <div
         id="faq-banner"
-        className="w-full bg-[#1f1e1c] px-4 pb-10 pt-16 text-white sm:px-8 sm:pb-12 sm:pt-20 md:px-12 md:pb-14 md:pt-24 lg:px-16 lg:pb-16 lg:pt-28"
+        className="w-full bg-sand px-4 pb-8 pt-6 text-[#171815] sm:px-8 sm:pb-10 sm:pt-8 md:px-12 md:pb-12 md:pt-8 lg:px-16 lg:pb-14 lg:pt-10"
       >
-        <div className="mx-auto w-full">
-          {/* Editorial two-column header: FAQ label left, GOT QUESTIONS? + We've got you right */}
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-white/80 md:pb-1.5">
-              FAQ
-            </p>
-
-            <h2
-              style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-              className="ml-auto max-w-2xl text-right text-[1.75rem] font-semibold leading-[1.06] tracking-[-0.04em] sm:text-4xl md:text-[3.35rem] md:leading-[56.28px] md:tracking-[-2.144px]"
-            >
-              <span className="block uppercase text-white">
-                GOT QUESTIONS?
-              </span>
-              <span className="block text-[#8a9499]">We&apos;ve got you.</span>
-            </h2>
-          </div>
+        <div className="flex flex-col gap-3.5 border-b border-[#171815]/14 pb-6 sm:gap-5 sm:pb-8">
+          <p className="font-[family-name:var(--font-playfair)] text-2xl sm:text-[1.75rem] md:text-3xl font-normal uppercase tracking-[0.06em] text-[#191919] md:pb-1.5">
+            FAQ
+          </p>
         </div>
       </div>
 
@@ -89,7 +76,7 @@ export default function FaqSection() {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <p className="pb-6 pr-6 text-[13.5px] font-normal leading-[1.7] text-[#5c6569] sm:text-[14.5px]">
+                    <p className="pb-6 pr-6 text-[13.5px] font-normal leading-[1.7] text-[#6b5d4e] sm:text-[14.5px]">
                       {item.answer}
                     </p>
                   </div>
@@ -102,14 +89,14 @@ export default function FaqSection() {
 
       {/* 3. BOTTOM DARK CTA BANNER */}
       <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
-        <div className="flex flex-col justify-between gap-6 bg-[#1f1e1c] px-6 py-8 text-white sm:px-10 sm:py-10 md:flex-row md:items-center md:gap-10 lg:px-12 lg:py-11">
+        <div className="flex flex-col justify-between gap-6 bg-nude px-6 py-8 text-[#171815] sm:px-10 sm:py-10 md:flex-row md:items-center md:gap-10 lg:px-12 lg:py-11">
           <div className="max-w-2xl">
-            <h3 className="text-xl font-medium uppercase tracking-[-0.01em] text-white sm:text-2xl md:text-[1.75rem]">
+            <h3 className="text-xl font-medium uppercase tracking-[-0.01em] text-[#171815] sm:text-2xl md:text-[1.75rem]">
               Still Have Questions?
             </h3>
             <p
               style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-              className="mt-2.5 text-[1.25rem] font-medium leading-[32px] text-white/68"
+              className="mt-2.5 text-[1.25rem] font-medium leading-[32px] text-[#171815]/72"
             >
               Feel free to reach out to us. Our dedicated studio team is ready
               to address any inquiries about architectural design, interiors,
@@ -119,7 +106,7 @@ export default function FaqSection() {
 
           <Link
             href="#contact"
-            className="inline-flex w-fit shrink-0 items-center justify-center rounded-none bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#171815] transition-colors duration-200 hover:bg-[#e9e8e3]"
+            className="inline-flex w-fit shrink-0 items-center justify-center rounded-none bg-walnut px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory transition-colors duration-300 hover:bg-walnut-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-walnut"
           >
             Contact Us
           </Link>

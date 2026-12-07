@@ -268,7 +268,7 @@ export default function BlogSectionsEditor({
         <button
           type="button"
           onClick={() => insertSectionAt(sections.length)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#111315] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0B5E7D]"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#65503E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#544232]"
         >
           <Plus size={14} />
           Add New Section
@@ -282,7 +282,7 @@ export default function BlogSectionsEditor({
           <button
             type="button"
             onClick={() => insertSectionAt(0)}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#111315] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0B5E7D]"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#65503E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#544232]"
           >
             <Plus size={14} />
             Add New Section
@@ -542,11 +542,11 @@ export default function BlogSectionsEditor({
                                   images: sec.images.filter((item) => item.id !== image.id),
                                 }))
                               }
-                              className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#111315]/75 text-white transition hover:bg-[#9c4b42]"
+                              className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#65503E]/75 text-white transition hover:bg-[#9c4b42]"
                             >
                               <X size={14} />
                             </button>
-                            <span className="absolute bottom-2 left-2 rounded-full bg-[#111315]/70 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
+                            <span className="absolute bottom-2 left-2 rounded-full bg-[#65503E]/70 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
                               Image {imgIdx + 1}
                             </span>
                           </div>

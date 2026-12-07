@@ -5,7 +5,9 @@ import { preconnect } from "react-dom";
 import { FEATURED_VIDEO, extractYouTubeVideoId } from "@/data/featuredVideo";
 
 /**
- * Native embedded YouTube showcase directly following the Services section.
+ * Featured Films showcase: three YouTube embeds in one horizontal row on
+ * desktop, stacked responsively on smaller screens. Separate from About,
+ * which keeps a single film beside the company description.
  *
  * Uses lazy iframe loading (`loading="lazy"`) paired with proximity `preconnect`
  * warming so the standard YouTube player renders with its native preview
@@ -16,14 +18,22 @@ export default function FeaturedVideo() {
   const sectionRef = useRef<HTMLElement>(null);
   const warmedRef = useRef(false);
 
-  const videoId = useMemo(
-    () => extractYouTubeVideoId(FEATURED_VIDEO.youtubeUrl),
-    []
-  );
+  const films = useMemo(() => {
+    const list =
+      FEATURED_VIDEO.films?.length > 0
+        ? FEATURED_VIDEO.films
+        : [{ youtubeUrl: FEATURED_VIDEO.youtubeUrl, title: FEATURED_VIDEO.title }];
 
-  const embedUrl = videoId
-    ? `https://www.youtube.com/embed/${videoId}?controls=1&fs=1&rel=0&playsinline=1`
-    : null;
+    return list.map((film) => {
+      const videoId = extractYouTubeVideoId(film.youtubeUrl);
+      return {
+        ...film,
+        embedUrl: videoId
+          ? `https://www.youtube.com/embed/${videoId}?controls=1&fs=1&rel=0&playsinline=1`
+          : null,
+      };
+    });
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -51,49 +61,41 @@ export default function FeaturedVideo() {
     <section
       ref={sectionRef}
       id="featured-film"
-      aria-label="Featured Architectural Film"
-      className="relative z-40 w-full scroll-mt-16 bg-white text-[#171815] md:scroll-mt-20"
+      aria-label="Featured Architectural Films"
+      className="relative z-40 w-full scroll-mt-16 bg-sand text-[#171815] md:scroll-mt-20"
     >
-      <div className="w-full px-4 py-14 sm:px-8 sm:py-20 md:px-12 md:py-24 lg:px-16 lg:pb-32 lg:pt-28">
-        {/* Editorial monograph header on white canvas */}
-        <div className="mb-8 flex flex-col gap-3.5 border-b border-[#171815]/14 pb-6 sm:mb-10 sm:gap-5 sm:pb-8 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#151717] md:pb-1.5">
+      <div className="w-full px-4 py-6 sm:px-8 sm:py-8 md:px-12 md:py-8 lg:px-16 lg:pb-10 lg:pt-8">
+        {/* Editorial monograph header */}
+        <div className="mb-8 flex flex-col gap-3.5 border-b border-[#171815]/14 pb-6 sm:mb-10 sm:gap-5 sm:pb-8 md:mb-12">
+          <p className="font-[family-name:var(--font-playfair)] text-2xl sm:text-[1.75rem] md:text-3xl font-normal uppercase tracking-[0.06em] text-[#191919] md:pb-1.5">
             {FEATURED_VIDEO.eyebrow}
           </p>
-
-          <h2
-            className="ml-auto max-w-2xl text-right text-[1.75rem] font-semibold leading-[1.06] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-5xl lg:text-[3.35rem]"
-          >
-            {FEATURED_VIDEO.titleAccent &&
-            FEATURED_VIDEO.title.endsWith(FEATURED_VIDEO.titleAccent) ? (
-              <>
-                {FEATURED_VIDEO.title.slice(
-                  0,
-                  -FEATURED_VIDEO.titleAccent.length
-                )}
-                <span className="text-[#78858A] sm:block">
-                  {FEATURED_VIDEO.titleAccent}
-                </span>
-              </>
-            ) : (
-              FEATURED_VIDEO.title
-            )}
-          </h2>
         </div>
 
-        {/* Clean borderless responsive 16:9 YouTube embed */}
-        <div className="relative aspect-video w-full overflow-hidden rounded-none bg-[#11120f] shadow-[0_32px_80px_-28px_rgba(23,24,21,0.34)]">
-          {embedUrl && (
-            <iframe
-              src={embedUrl}
-              title={FEATURED_VIDEO.title}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              className="h-full w-full border-0"
-            />
-          )}
+        {/* Three films: stacked → 2-col → 3-col row on desktop */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+          {films.map((film, index) => (
+            <div
+              key={`${film.title}-${index}`}
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-none bg-nude shadow-[0_32px_80px_-28px_rgba(101,80,62,0.28)] sm:aspect-[16/10] lg:aspect-[4/3]"
+            >
+              {film.embedUrl ? (
+                <iframe
+                  src={film.embedUrl}
+                  title={film.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center px-6 text-center text-sm text-white/70">
+                  Video unavailable
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </section>

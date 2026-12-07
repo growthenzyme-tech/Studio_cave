@@ -452,7 +452,7 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
       <section className={`space-y-5 ${view === "editor" ? "hidden" : ""}`}>
         {view !== "list" && <div className="grid gap-4 sm:grid-cols-3">
           {[
-            ["Total posts", posts.length, "text-[#111315]", "bg-[#111315]"],
+            ["Total posts", posts.length, "text-[#111315]", "bg-[#65503E]"],
             ["Published", publishedCount, "text-[#0B5E7D]", "bg-[#0E6B8A]"],
             ["Drafts", posts.length - publishedCount, "text-[#111315]", "bg-[#E38D2C]"],
           ].map(([label, count, countStyle, dotStyle]) => (
@@ -494,7 +494,7 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
             </div>
             <div className="flex gap-2">
 
-              <Link href="/admin/blogs/new" className="rounded-full bg-[#111315] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0B5E7D]">Create New Blog</Link>
+              <Link href="/admin/blogs/new" className="rounded-full bg-[#65503E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#544232]">Create New Blog</Link>
             </div>
           </div>
 
@@ -575,7 +575,7 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
                   <span className="block text-sm font-semibold text-[#111315]">{draft.image ? "Replace featured image" : "Choose a featured image"}</span>
                   <span className="mt-1 block text-xs text-[#6E737D]">JPG, PNG, WebP or GIF · under 10 MB</span>
                 </span>
-                <span className="rounded-full bg-[#111315] px-4 py-2.5 text-xs font-semibold text-white">Browse files</span>
+                <span className="rounded-full bg-[#65503E] px-4 py-2.5 text-xs font-semibold text-white">Browse files</span>
               </span>
             </label>
             {uploadingImage && <div className="rounded-2xl border border-[#E3E8EE] bg-white p-4" role="status" aria-live="polite">
@@ -658,7 +658,7 @@ export default function BlogManager({ adminUid, view = "manage", editSlug }: { a
               value="publish"
               onClick={() => { submitModeRef.current = "publish"; }}
               disabled={saving || uploadingImage || uploadingSections}
-              className="w-full rounded-full bg-[#111315] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-18px_rgba(17,19,21,0.85)] transition hover:bg-[#0B5E7D] disabled:cursor-wait disabled:opacity-60"
+              className="w-full rounded-full bg-[#65503E] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-18px_rgba(17,19,21,0.85)] transition hover:bg-[#544232] disabled:cursor-wait disabled:opacity-60"
             >
               {saving ? "Saving…" : "Save and publish"}
             </button>

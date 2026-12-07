@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
+/* ============================================================
+   STUDIO CAVE — Proposed warm/nude/beige/earthy palette
+   Client-approval tokens: edit these hex values only.
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette */
+  --sc-ivory: #f8f5ef; /* Warm Ivory — main background */
+  --sc-sand: #e8ded0; /* Sand Beige — secondary sections */
+  --sc-nude: #d6c3b0; /* Nude Beige — replaces black surfaces */
+  --sc-taupe: #b4a08c; /* Earthy Taupe — cards, borders, UI */
+  --sc-walnut: #65503e; /* Walnut Brown — primary buttons/accents */
+  --sc-walnut-hover: #544232; /* Slightly deeper walnut for hover */
+  --sc-soft-black: #191919; /* Soft Black — dark typography reference */
+
+  /* Existing ink (retained — do not recolour body text) */
+  --sc-ink: #171815;
+
+  --background: var(--sc-ivory);
+  --foreground: var(--sc-ink);
   --font-geist-sans: Arial, Helvetica, sans-serif;
   --font-geist-mono: "Courier New", monospace;
   --font-display: "Arial Black", Arial, sans-serif;
@@ -14,12 +30,21 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Palette utilities: bg-ivory, text-walnut, border-taupe, etc. */
+  --color-ivory: var(--sc-ivory);
+  --color-sand: var(--sc-sand);
+  --color-nude: var(--sc-nude);
+  --color-taupe: var(--sc-taupe);
+  --color-walnut: var(--sc-walnut);
+  --color-walnut-hover: var(--sc-walnut-hover);
+  --color-soft-black: var(--sc-soft-black);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: var(--sc-ivory);
+    --foreground: var(--sc-ink);
   }
 }
 
@@ -99,7 +124,30 @@ body {
 
 .gentle-float {
   animation: gentleFloat 6s ease-in-out infinite;
-  will-change: transform;
+}
+
+/* Service workflow stage strip reveal */
+
+@keyframes stageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-reveal {
+  animation: stageReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-reveal {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -125,17 +173,38 @@ body {
   height: 56px;
   padding: 0 28px;
   border-radius: 9999px;
-  background: #000;
-  color: #fff;
+  background: var(--sc-walnut);
+  color: var(--sc-ivory);
   font-weight: 500;
   text-decoration: none;
   overflow: hidden;
   isolation: isolate;
-  transition: background 0.3s ease;
+  transition: background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 10px 28px -16px rgba(101, 80, 62, 0.55);
 }
 
 .consultation-btn:hover {
-  background: #111;
+  background: var(--sc-walnut-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px -16px rgba(101, 80, 62, 0.65);
+}
+
+.consultation-btn:active {
+  transform: translateY(0);
+  background: var(--sc-walnut);
+}
+
+.consultation-btn:focus-visible {
+  outline: 2px solid var(--sc-walnut);
+  outline-offset: 3px;
+}
+
+.consultation-btn:disabled,
+.consultation-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
 }
 
 /* Text rollover */
@@ -180,9 +249,9 @@ body {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(255, 255, 255, 0.08) 180deg,
-    rgba(255, 255, 255, 0.95) 270deg,
-    rgba(255, 255, 255, 0.08) 330deg,
+    rgba(248, 245, 239, 0.1) 180deg,
+    rgba(248, 245, 239, 0.95) 270deg,
+    rgba(248, 245, 239, 0.1) 330deg,
     transparent 360deg
   );
 
@@ -192,7 +261,7 @@ body {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
+  filter: drop-shadow(0 0 4px rgba(248, 245, 239, 0.45));
   transition: opacity 0.4s ease;
 }
 
@@ -213,7 +282,7 @@ body {
   background: linear-gradient(
     110deg,
     transparent,
-    rgba(255, 255, 255, 0.12),
+    rgba(248, 245, 239, 0.14),
     transparent
   );
 

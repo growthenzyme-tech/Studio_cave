@@ -15,7 +15,7 @@ import {
 const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 
 /**
- * Scroll-driven editorial Footer (`#111111`).
+ * Scroll-driven editorial Footer (`#D6C3B0` nude beige).
  */
 export default function Footer() {
   const pathname = usePathname();
@@ -102,11 +102,11 @@ export default function Footer() {
       ref={outerRef}
       id="footer"
       aria-label="Studio Cave Footer"
-      className="relative z-40 min-h-[130svh] w-full overflow-x-clip bg-[#111111] font-sans text-[#f5f3ee] md:min-h-[135svh]"
+      className="relative z-40 min-h-[130svh] w-full overflow-x-clip bg-nude font-sans text-[#171815] md:min-h-[135svh]"
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#111111] px-5 pb-5 pt-20 sm:px-10 sm:pb-6 sm:pt-24 md:px-14 lg:px-20 lg:pt-24"
+        className="sticky top-0 flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-nude px-5 pb-5 pt-20 sm:px-10 sm:pb-6 sm:pt-24 md:px-14 lg:px-20 lg:pt-24"
       >
         {/* TOP & MIDDLE CONTENT AREA (always full opacity, uncovered top-to-bottom by scroll) */}
         <div className="w-full space-y-6 sm:space-y-8">
@@ -115,10 +115,10 @@ export default function Footer() {
             {/* LEFT: Studio Cave brand label + tagline + contact details */}
             <div className="lg:col-span-5">
               <div className="gentle-float inline-block">
-                <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.26em] text-[#8a9499] sm:text-[15px]">
+                <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.26em] text-[#65503E] sm:text-[15px]">
                   {FOOTER_CONTENT.brandName}
                 </p>
-                <p className="max-w-md text-sm font-normal leading-[1.65] text-white sm:text-[15px]">
+                <p className="max-w-md text-sm font-normal leading-[1.65] text-[#171815] sm:text-[15px]">
                   {FOOTER_CONTENT.briefDescription}
                 </p>
               </div>
@@ -126,10 +126,10 @@ export default function Footer() {
               {/* Contact details directly under brand block */}
               <div className="mt-6 space-y-4 sm:mt-8">
                 <div>
-                  <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#8a9499]">
+                  <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#65503E]/85">
                     Head Office
                   </p>
-                  <p className="mt-2 text-sm font-normal leading-[1.6] text-[#f5f3ee]/90 sm:text-[15px]">
+                  <p className="mt-2 text-sm font-normal leading-[1.6] text-[#171815]/90 sm:text-[15px]">
                     {STUDIO_CONTACT_INFO.address.lines.map((line) => (
                       <span key={line} className="block">
                         {line}
@@ -139,24 +139,24 @@ export default function Footer() {
                 </div>
 
                 <div>
-                  <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#8a9499]">
+                  <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#65503E]/85">
                     Email Us
                   </p>
                   <a
                     href={STUDIO_CONTACT_INFO.email.href}
-                    className="mt-2 inline-block text-sm font-normal text-[#f5f3ee]/90 transition-opacity hover:opacity-65 sm:text-[15px]"
+                    className="mt-2 inline-block text-sm font-normal text-[#171815]/90 transition-opacity hover:opacity-65 sm:text-[15px]"
                   >
                     {STUDIO_CONTACT_INFO.email.display}
                   </a>
                 </div>
 
                 <div>
-                  <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#8a9499]">
+                  <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#65503E]/85">
                     Call Us
                   </p>
                   <a
                     href={STUDIO_CONTACT_INFO.phone.href}
-                    className="mt-2 inline-block text-sm font-normal text-[#f5f3ee]/90 transition-opacity hover:opacity-65 sm:text-[15px]"
+                    className="mt-2 inline-block text-sm font-normal text-[#171815]/90 transition-opacity hover:opacity-65 sm:text-[15px]"
                   >
                     {STUDIO_CONTACT_INFO.phone.display}
                   </a>
@@ -167,7 +167,7 @@ export default function Footer() {
             {/* RIGHT: Navigation, Services & Social Columns */}
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6 lg:col-start-7 lg:gap-10">
               <nav aria-label="Footer navigation">
-                <p className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#8a9499]">
+                <p className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#65503E]">
                   Navigation
                 </p>
                 <ul className="space-y-2.5 sm:space-y-3">
@@ -175,7 +175,7 @@ export default function Footer() {
                     <li key={item.label}>
                       <Link
                         href={resolveHref(item.href)}
-                        className="inline-block text-sm font-normal text-white transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-white sm:text-[15px]"
+                        className="inline-block text-sm font-normal text-[#171815] transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-[#65503E] sm:text-[15px]"
                       >
                         {item.label}
                       </Link>
@@ -185,7 +185,7 @@ export default function Footer() {
               </nav>
 
               <nav aria-label="Footer services">
-                <p className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#8a9499]">
+                <p className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#65503E]">
                   Services
                 </p>
                 <ul className="space-y-2.5 sm:space-y-3">
@@ -193,7 +193,7 @@ export default function Footer() {
                     <li key={item.label}>
                       <Link
                         href={resolveHref(item.href)}
-                        className="inline-block text-sm font-normal text-white transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-white sm:text-[15px]"
+                        className="inline-block text-sm font-normal text-[#171815] transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-[#65503E] sm:text-[15px]"
                       >
                         {item.label}
                       </Link>
@@ -203,7 +203,7 @@ export default function Footer() {
               </nav>
 
               <div className="col-span-2 sm:col-span-1">
-                <p className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#8a9499]">
+                <p className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#65503E]">
                   Social
                 </p>
                 <ul className="space-y-2.5 sm:space-y-3">
@@ -214,14 +214,14 @@ export default function Footer() {
                           href={resolveHref(item.href)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block text-sm font-normal text-white transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-white sm:text-[15px]"
+                          className="inline-block text-sm font-normal text-[#171815] transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-[#65503E] sm:text-[15px]"
                         >
                           {item.label}
                         </a>
                       ) : (
                         <Link
                           href={resolveHref(item.href)}
-                          className="inline-block text-sm font-normal text-white transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-white sm:text-[15px]"
+                          className="inline-block text-sm font-normal text-[#171815] transition-all duration-300 ease-out hover:translate-x-1.5 hover:text-[#65503E] sm:text-[15px]"
                         >
                           {item.label}
                         </Link>
@@ -249,18 +249,9 @@ export default function Footer() {
                 <svg
                   aria-hidden="true"
                   viewBox="-55 0 1550 215"
-                  className="block h-auto w-full select-none overflow-visible text-[#f5f3ee]"
+                  className="block h-auto w-full select-none overflow-visible text-[#171815]"
                 >
                   <defs>
-                    {/* Lifts dark areas of the night photo so every letter (incl. E) stays visible */}
-                    <filter id="footer-photo-lift" x="0%" y="0%" width="100%" height="100%">
-                      <feComponentTransfer>
-                        <feFuncR type="linear" slope="1.35" intercept="0.16" />
-                        <feFuncG type="linear" slope="1.35" intercept="0.16" />
-                        <feFuncB type="linear" slope="1.35" intercept="0.16" />
-                      </feComponentTransfer>
-                    </filter>
-
                     {/* Every letter is its own clipping shape */}
                     <clipPath id="footer-wordmark-letters">
                       <text
@@ -294,7 +285,6 @@ export default function Footer() {
                       width="1610"
                       height="245"
                       preserveAspectRatio="xMidYMid slice"
-                      filter="url(#footer-photo-lift)"
                     />
                   </g>
 
@@ -304,7 +294,7 @@ export default function Footer() {
                     y="0"
                     width="1750"
                     height="110"
-                    fill="#f5f3ee"
+                    fill="#F8F5EF"
                     clipPath="url(#footer-wordmark-letters)"
                   />
                 </svg>
@@ -312,13 +302,13 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 border-t border-white/12 pt-4 text-[11px] text-[#8a9499] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-3 border-t border-[#171815]/15 pt-4 text-[11px] text-[#65503E]/90 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {FOOTER_LEGAL_LINKS.map((item) => (
                 <Link
                   key={item.label}
                   href={resolveHref(item.href)}
-                  className="transition-colors hover:text-[#f5f3ee]"
+                  className="transition-colors hover:text-[#171815]"
                 >
                   {item.label}
                 </Link>

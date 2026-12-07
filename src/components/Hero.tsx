@@ -309,10 +309,10 @@ const windowIn = ease(
   const bankLowY = 70 * (1 - bankLow); // 55% → 0%
 
   // thick final bank: rises and covers everything
-  const bankHigh = ease(range(p, 0.5, 0.97)); // slow rise: the clouds climb over the content
+  const bankHigh = ease(range(p, 0.55, 0.99)); // slow rise: the clouds climb over the content
 
   // fade to white
-  const whiteOut = ease(range(p, 0.98, 1)); // tiny safety fade only at the very end
+  const whiteOut = ease(range(p, 0.99, 1)); // tiny safety fade only at the very end
 useEffect(() => {
   const button = document.querySelector(".consultation-btn");
   const border = button?.querySelector(".consultation-btn-border");
@@ -356,10 +356,10 @@ useEffect(() => {
 }, []);
   return (
     // tall wrapper = scroll distance for the animation
-    <div ref={wrapRef} id="home" className="relative h-[400vh] md:h-[550vh]">
+    <div ref={wrapRef} id="home" className="relative h-[180vh] md:h-[220vh]">
       <section
         ref={sectionRef}
-        className="sticky top-0 h-screen w-full overflow-hidden bg-[#e9e8e3] text-[#171815]"
+        className="sticky top-0 h-screen w-full overflow-hidden bg-ivory text-[#171815]"
       >
         <style>{`
           @keyframes cloudDriftA { from { transform: translateX(-2.5%); } to { transform: translateX(2.5%); } }
@@ -786,7 +786,7 @@ useEffect(() => {
               fadeTop
             />
           </div>
-          <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-white via-white/85 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-ivory via-ivory/85 to-transparent" />
         </div>
 
         {/* THICK FINAL BANK — rises later and covers everything */}
@@ -850,7 +850,7 @@ useEffect(() => {
             className="absolute inset-x-0 bottom-0 h-[60%]"
             style={{
               background:
-                "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 25%, #fff 40%)",
+                "linear-gradient(to bottom, rgba(248,245,239,0) 0%, rgba(248,245,239,0.9) 25%, #F8F5EF 40%)",
             }}
           />
         </div>
@@ -864,10 +864,10 @@ useEffect(() => {
      
         </div>
 
-        {/* FINAL FADE TO WHITE (matches the next section) */}
+        {/* FINAL FADE TO IVORY (matches the next section) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[35] bg-white"
+          className="pointer-events-none absolute inset-0 z-[35] bg-ivory"
           style={{ opacity: whiteOut }}
         />
       </section>

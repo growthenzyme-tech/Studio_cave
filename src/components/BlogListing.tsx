@@ -26,17 +26,17 @@ export default function BlogListing({ articles: allArticles }: { articles: BlogA
   const hasMore = visibleCount < matchingArticles.length;
 
   return (
-    <main className="bg-[#f5f4f0] text-[#191a18]">
+    <main className="bg-ivory text-[#191a18]">
       <section className="px-4 pb-16 pt-28 sm:px-7 sm:pb-18 sm:pt-32 lg:px-10 lg:pb-20 lg:pt-36">
         <div className="mx-auto max-w-[1380px]">
           <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-10 sm:flex-row sm:items-end">
             <div className="ml-auto w-full text-right">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#76776f]">Studio Cave Journal</p>
-              <h1 className="ml-auto max-w-3xl font-sans text-4xl font-bold leading-[1.06] tracking-[-0.04em] sm:text-5xl lg:text-[3.35rem]">Ideas for building<br className="hidden sm:block" /> <span className="text-[#78858A]">a more considered space.</span></h1>
+              <p className="mb-3 font-[family-name:var(--font-playfair)] text-2xl sm:text-[1.75rem] md:text-3xl font-normal uppercase tracking-[0.06em] text-[#191919]">Studio Cave Journal</p>
+              <h1 className="ml-auto max-w-3xl font-sans text-4xl font-bold leading-[1.06] tracking-[-0.04em] sm:text-5xl lg:text-[3.35rem]">Ideas for building<br className="hidden sm:block" /> <span className="text-taupe">a more considered space.</span></h1>
             </div>
           </div>
 
-          {selectedCategory === "All" && featured && <article className="relative isolate min-h-[560px] overflow-hidden bg-[#292a2c] sm:min-h-[610px] lg:min-h-[640px]">
+          {selectedCategory === "All" && featured && <article className="relative isolate min-h-[560px] overflow-hidden bg-nude sm:min-h-[610px] lg:min-h-[640px]">
             <div className="absolute inset-y-0 right-0 w-full sm:w-[58%]">
               <Image src={featured.image} alt={featured.imageAlt} fill priority sizes="(max-width: 640px) 100vw, 58vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent sm:bg-gradient-to-r sm:from-black/15 sm:via-transparent sm:to-transparent" />
@@ -63,7 +63,7 @@ export default function BlogListing({ articles: allArticles }: { articles: BlogA
       <section className="bg-white px-4 pb-20 sm:px-7 lg:px-10 lg:pb-28" aria-labelledby="latest-articles">
         <div className="mx-auto max-w-[1720px]">
           <div className="mb-10 flex items-end justify-between border-b border-[#191a18]/15 pb-6 sm:mb-12">
-            <div className="relative top-2"><p className="relative top-2 mb-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#76776f]">Browse and read the latest stuffs</p><h2 id="latest-articles" className="text-2xl font-semibold tracking-tight sm:text-3xl">LATEST STORIES</h2></div>
+            <div className="relative top-2"><p className="relative top-2 mb-6 font-[family-name:var(--font-playfair)] text-2xl sm:text-[1.75rem] md:text-3xl font-normal uppercase tracking-[0.06em] text-[#191919]">Browse and read the latest stuffs</p><h2 id="latest-articles" className="text-2xl font-semibold tracking-tight sm:text-3xl">LATEST STORIES</h2></div>
             <span className="text-xs text-[#777872]">
               {matchingArticles.length} {matchingArticles.length === 1 ? "article" : "articles"}
             </span>
@@ -78,7 +78,7 @@ export default function BlogListing({ articles: allArticles }: { articles: BlogA
                   setSelectedCategory(category);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className={`border px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.15em] transition-colors sm:text-[10px] ${selectedCategory === category ? "border-[#191a18] bg-[#191a18] text-white" : "border-[#191a18]/20 bg-white text-[#555750] hover:border-[#191a18] hover:text-[#191a18]"}`}
+                className={`border px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.15em] transition-colors sm:text-[10px] ${selectedCategory === category ? "border-walnut bg-walnut text-ivory" : "border-taupe/45 bg-white text-[#555750] hover:border-walnut hover:text-walnut"}`}
               >
                 {category}
               </button>
@@ -108,14 +108,14 @@ export default function BlogListing({ articles: allArticles }: { articles: BlogA
             ))}
           </div>
           {articles.length === 0 && <p className="py-12 text-center text-sm text-[#777872]">No published articles in this category yet.</p>}
-          {hasMore && <div className="mt-14 flex justify-center"><button type="button" onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, matchingArticles.length))} className="inline-flex items-center gap-3 border border-[#191a18]/25 px-6 py-4 text-[10px] font-bold uppercase tracking-[0.18em] transition-colors hover:bg-[#191a18] hover:text-white">Load more articles</button></div>}
+          {hasMore && <div className="mt-14 flex justify-center"><button type="button" onClick={() => setVisibleCount((count) => Math.min(count + PAGE_SIZE, matchingArticles.length))} className="inline-flex items-center gap-3 border border-walnut/50 px-6 py-4 text-[10px] font-bold uppercase tracking-[0.18em] transition-colors hover:bg-walnut hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-walnut">Load more articles</button></div>}
         </div>
       </section>
 
-      <section id="blog-cta" className="bg-[#20211f] px-5 py-16 text-white sm:px-8 sm:py-20">
+      <section id="blog-cta" className="bg-nude px-5 py-16 text-[#171815] sm:px-8 sm:py-20">
         <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-7 sm:flex-row sm:items-end">
-          <div><p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55">Planning a project?</p><h2 className="max-w-2xl text-3xl font-medium leading-tight tracking-[-0.03em] sm:text-4xl">Let’s turn your ideas into a space that works.</h2></div>
-          <Link href="/#contact" className="inline-flex w-fit items-center border border-white/35 px-5 py-4 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors hover:bg-white hover:text-[#20211f]">Talk to Studio Cave</Link>
+          <div><p className="mb-3 font-[family-name:var(--font-playfair)] text-2xl sm:text-[1.75rem] md:text-3xl font-normal uppercase tracking-[0.06em] text-[#191919]">Planning a project?</p><h2 className="max-w-2xl text-3xl font-medium leading-tight tracking-[-0.03em] sm:text-4xl">Let’s turn your ideas into a space that works.</h2></div>
+          <Link href="/#contact" className="inline-flex w-fit items-center border border-walnut/50 bg-walnut px-5 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-walnut-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-walnut">Talk to Studio Cave</Link>
         </div>
       </section>
     </main>

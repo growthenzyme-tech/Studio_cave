@@ -45,25 +45,17 @@ export default function WhyChooseStudioCave() {
       ref={sectionRef}
       id="why-choose"
       aria-label={WHY_CHOOSE_CONTENT.heading}
-      className="relative z-40 w-full scroll-mt-16 overflow-x-clip bg-[#f6f4ef] pb-20 font-sans text-[#171815] sm:pb-24 md:scroll-mt-20 lg:pb-28"
+      className="relative z-40 w-full scroll-mt-16 overflow-x-clip bg-sand pb-4 font-sans text-[#171815] sm:pb-5 md:scroll-mt-20 lg:pb-6"
     >
       {/* 1. TOP HEADING AREA */}
-      <div className="w-full px-4 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-20 md:px-12 md:pb-12 md:pt-24 lg:px-16 lg:pb-14 lg:pt-28">
+      <div className="w-full px-4 pb-8 pt-6 sm:px-8 sm:pb-10 sm:pt-8 md:px-12 md:pb-12 md:pt-8 lg:px-16 lg:pb-14 lg:pt-10">
         <div
-          className={`flex flex-col gap-3.5 border-b border-[#171815]/14 pb-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-5 sm:pb-8 md:flex-row md:items-end md:justify-between md:gap-10 ${inView ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+          className={`flex flex-col gap-3.5 border-b border-[#171815]/14 pb-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-5 sm:pb-8 ${inView ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
             }`}
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#151717] md:pb-1.5">
+          <p className="font-[family-name:var(--font-playfair)] text-2xl sm:text-[1.75rem] md:text-3xl font-normal uppercase tracking-[0.06em] text-[#191919] md:pb-1.5">
             Why Choose Us
           </p>
-
-          <h2
-            style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-            className="ml-auto max-w-2xl text-right text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.04em] text-[#171815] sm:text-4xl md:text-[3.35rem] md:leading-[56.28px] md:tracking-[-2.144px]"
-          >
-            Why Choose{" "}
-            <span className="text-[#78858A] sm:block">Studio Cave</span>
-          </h2>
         </div>
       </div>
 
@@ -98,7 +90,7 @@ export default function WhyChooseStudioCave() {
       {/* 3. FLOATING WHITE CONTENT CARD OVERLAPPING IMAGE (~40% on desktop) */}
       <div className="relative z-10 mx-auto -mt-10 w-[92%] sm:-mt-20 md:-mt-40 md:w-[90%] lg:-mt-48 lg:w-[89%]">
         <div
-          className={`rounded-[2px] border border-[#171815]/8 bg-white px-5 py-8 shadow-[0_28px_72px_-32px_rgba(23,24,21,0.14)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 sm:py-10 md:px-10 md:py-12 lg:px-14 lg:py-14 ${
+          className={`rounded-[2px] border border-taupe/40 bg-ivory px-5 py-8 shadow-[0_28px_72px_-32px_rgba(101,80,62,0.18)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 sm:py-10 md:px-10 md:py-12 lg:px-14 lg:py-14 ${
             inView ? "translate-y-0 opacity-100" : "translate-y-[60px] opacity-0"
           }`}
         >
@@ -142,7 +134,7 @@ export default function WhyChooseStudioCave() {
               <span className="text-[#171815]">
                 {WHY_CHOOSE_CONTENT.supportingStatementLead}
               </span>
-              <span className="text-[#78858A]">
+              <span className="text-taupe">
                 {WHY_CHOOSE_CONTENT.supportingStatementAccent}
               </span>
             </p>

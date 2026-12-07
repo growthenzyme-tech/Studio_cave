@@ -113,35 +113,23 @@ export default function ContactSection() {
   };
 
   const inputBaseClass = (hasError: boolean) =>
-    `w-full rounded-none border px-3.5 py-2.5 text-sm text-[#171815] transition-colors placeholder:text-[#78858A]/75 focus:outline-none ${hasError
+    `w-full rounded-none border px-3.5 py-2.5 text-sm text-[#171815] transition-colors placeholder:text-[#B4A08C]/90 focus:outline-none ${hasError
       ? "border-[#b43c2e] bg-[#fdf7f6] focus:border-[#b43c2e]"
-      : "border-[#171815]/12 bg-[#f5f7f9] focus:border-[#171815]/45 focus:bg-white"
+      : "border-[#B4A08C]/45 bg-[#F8F5EF] focus:border-[#65503E]/55 focus:bg-white"
     }`;
 
   return (
     <section
       id="contact"
       aria-label="Contact Studio Cave"
-      className="relative z-40 w-full scroll-mt-16 overflow-x-clip bg-[linear-gradient(180deg,#ffffff_0%,#f2f5f8_52%,#dbe4ee_100%)] font-sans text-[#171815] md:scroll-mt-20"
+      className="relative z-40 w-full scroll-mt-16 overflow-x-clip bg-[linear-gradient(180deg,#F8F5EF_0%,#E8DED0_52%,#D6C3B0_100%)] font-sans text-[#171815] md:scroll-mt-20"
     >
-      {/* Editorial Top Header: CONTACT US on left, Get aligned! on right */}
-      <div className="w-full px-4 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-20 md:px-12 md:pb-12 md:pt-24 lg:px-16 lg:pb-14 lg:pt-28">
-        <div className="flex flex-col gap-3.5 border-b border-[#171815]/14 pb-6 sm:gap-5 sm:pb-8 md:flex-row md:items-end md:justify-between md:gap-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#151717] md:pb-1.5">
+      {/* Editorial Top Header: CONTACT US */}
+      <div className="w-full px-4 pb-8 pt-6 sm:px-8 sm:pb-10 sm:pt-8 md:px-12 md:pb-12 md:pt-8 lg:px-16 lg:pb-14 lg:pt-10">
+        <div className="flex flex-col gap-3.5 border-b border-[#171815]/14 pb-6 sm:gap-5 sm:pb-8">
+          <p className="font-[family-name:var(--font-playfair)] text-2xl sm:text-[1.75rem] md:text-3xl font-normal uppercase tracking-[0.06em] text-[#191919] md:pb-1.5">
             {STUDIO_CONTACT_INFO.eyebrow}
           </p>
-
-          <h2
-            style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-            className="ml-auto max-w-2xl text-right text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-4xl md:text-[3.35rem] md:leading-[56.28px] md:tracking-[-2.144px]"
-          >
-            <span className="text-[#171815]">
-              {STUDIO_CONTACT_INFO.headingLead}
-            </span>
-            <span className="text-[#78858A]">
-              {STUDIO_CONTACT_INFO.headingAccent}
-            </span>
-          </h2>
         </div>
       </div>
 
@@ -157,14 +145,14 @@ export default function ContactSection() {
               <span className="text-black">
                 {STUDIO_CONTACT_INFO.introLead}
               </span>
-              <span className="text-[#78858A]">
+              <span className="text-taupe">
                 {STUDIO_CONTACT_INFO.introAccent}
               </span>
             </p>
 
             <div className="mt-8 divide-y divide-[#171815]/10 border-t border-[#171815]/10">
               <div className="py-5">
-                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#78858A]">
+                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-taupe">
                   <MapPin size={14} strokeWidth={1.7} aria-hidden="true" />
                   <span>{STUDIO_CONTACT_INFO.address.label}</span>
                 </div>
@@ -178,7 +166,7 @@ export default function ContactSection() {
               </div>
 
               <div className="py-5">
-                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#78858A]">
+                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-taupe">
                   <Phone size={14} strokeWidth={1.7} aria-hidden="true" />
                   <span>{STUDIO_CONTACT_INFO.phone.label}</span>
                 </div>
@@ -191,7 +179,7 @@ export default function ContactSection() {
               </div>
 
               <div className="py-5">
-                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#78858A]">
+                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-taupe">
                   <Mail size={14} strokeWidth={1.7} aria-hidden="true" />
                   <span>{STUDIO_CONTACT_INFO.email.label}</span>
                 </div>
@@ -204,28 +192,28 @@ export default function ContactSection() {
               </div>
 
               <div className="py-5">
-                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#78858A]">
+                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-taupe">
                   <Clock size={14} strokeWidth={1.7} aria-hidden="true" />
                   <span>{STUDIO_CONTACT_INFO.business.label}</span>
                 </div>
                 <p className="mt-2 text-sm font-normal leading-[1.6] text-[#171815] sm:text-[15px]">
                   {STUDIO_CONTACT_INFO.business.hours}
                 </p>
-                <p className="mt-0.5 text-xs font-normal text-[#78858A] sm:text-[13px]">
+                <p className="mt-0.5 text-xs font-normal text-taupe sm:text-[13px]">
                   {STUDIO_CONTACT_INFO.business.scope}
                 </p>
               </div>
 
               {/* Follow Us Social Links */}
               <div className="pt-6">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#78858A]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-taupe">
                   Follow us
                 </p>
                 <div className="mt-3 flex items-center gap-4 text-[#171815]">
                   <a
                     href="#contact"
                     aria-label="Studio Cave on Instagram"
-                    className="flex h-9 w-9 items-center justify-center border border-[#171815]/14 bg-white/75 transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center border border-[#171815]/14 bg-white/75 transition-colors hover:border-walnut hover:bg-walnut hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-walnut"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -247,7 +235,7 @@ export default function ContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Studio Cave on YouTube"
-                    className="flex h-9 w-9 items-center justify-center border border-[#171815]/14 bg-white/75 transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center border border-[#171815]/14 bg-white/75 transition-colors hover:border-walnut hover:bg-walnut hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-walnut"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -266,7 +254,7 @@ export default function ContactSection() {
                   <a
                     href="#contact"
                     aria-label="Studio Cave on LinkedIn"
-                    className="flex h-9 w-9 items-center justify-center border border-[#171815]/14 bg-white/75 transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center border border-[#171815]/14 bg-white/75 transition-colors hover:border-walnut hover:bg-walnut hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-walnut"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -291,7 +279,7 @@ export default function ContactSection() {
           {/* RIGHT: Right-Edge Bleeding Image + Floating White Form Card straddling seam */}
           <div className="relative order-1 pb-10 pl-4 pr-4 pt-10 sm:pb-14 sm:pl-8 sm:pr-10 sm:pt-14 md:pl-12 md:pr-14 lg:order-2 lg:col-span-7 lg:py-20 lg:pl-0 lg:pr-20">
             {/* Tall background architectural image panel anchored along the right edge */}
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-full overflow-hidden bg-[#1f1e1c] sm:w-[70%] md:w-[68%]">
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-full overflow-hidden bg-nude sm:w-[70%] md:w-[68%]">
               <Image
                 src={STUDIO_CONTACT_INFO.image.src}
                 alt={STUDIO_CONTACT_INFO.image.alt}
@@ -326,7 +314,7 @@ export default function ContactSection() {
                       <p className="text-sm font-semibold text-[#171815]">
                         Enquiry validated for {submittedEnquiry.fullName}
                       </p>
-                      <p className="mt-1.5 text-xs leading-[1.65] text-[#5c6569]">
+                      <p className="mt-1.5 text-xs leading-[1.65] text-[#6b5d4e]">
                         Thank you for sharing your{" "}
                         <span className="font-medium text-[#171815]">
                           {submittedEnquiry.service}
@@ -334,7 +322,7 @@ export default function ContactSection() {
                         requirements. Live delivery will be wired once the final
                         submission destination is confirmed.
                       </p>
-                      <dl className="mt-4 space-y-1 border-t border-[#171815]/10 pt-3 text-xs text-[#5c6569]">
+                      <dl className="mt-4 space-y-1 border-t border-[#171815]/10 pt-3 text-xs text-[#6b5d4e]">
                         <div>
                           <dt className="inline font-medium text-[#171815]">
                             Phone:{" "}
@@ -367,7 +355,7 @@ export default function ContactSection() {
                   {/* Split First / Last Name matching reference */}
                   <div>
                     <p className="mb-1.5 block text-xs font-medium text-[#171815]">
-                      Name <span className="text-[#78858A]">*</span>
+                      Name <span className="text-taupe">*</span>
                     </p>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
@@ -386,7 +374,7 @@ export default function ContactSection() {
                         />
                         <label
                           htmlFor="contact-first-name"
-                          className="mt-1 block text-[11px] text-[#78858A]"
+                          className="mt-1 block text-[11px] text-taupe"
                         >
                           First
                         </label>
@@ -407,7 +395,7 @@ export default function ContactSection() {
                         />
                         <label
                           htmlFor="contact-last-name"
-                          className="mt-1 block text-[11px] text-[#78858A]"
+                          className="mt-1 block text-[11px] text-taupe"
                         >
                           Last
                         </label>
@@ -426,7 +414,7 @@ export default function ContactSection() {
                       htmlFor="contact-phone"
                       className="mb-1.5 block text-xs font-medium text-[#171815]"
                     >
-                      Phone number <span className="text-[#78858A]">*</span>
+                      Phone number <span className="text-taupe">*</span>
                     </label>
                     <input
                       id="contact-phone"
@@ -459,7 +447,7 @@ export default function ContactSection() {
                       htmlFor="contact-email"
                       className="mb-1.5 block text-xs font-medium text-[#171815]"
                     >
-                      Email address <span className="text-[#78858A]">*</span>
+                      Email address <span className="text-taupe">*</span>
                     </label>
                     <input
                       id="contact-email"
@@ -492,7 +480,7 @@ export default function ContactSection() {
                       htmlFor="contact-service"
                       className="mb-1.5 block text-xs font-medium text-[#171815]"
                     >
-                      Required service <span className="text-[#78858A]">*</span>
+                      Required service <span className="text-taupe">*</span>
                     </label>
                     <select
                       id="contact-service"
@@ -531,7 +519,7 @@ export default function ContactSection() {
                       className="mb-1.5 block text-xs font-medium text-[#171815]"
                     >
                       Project requirements{" "}
-                      <span className="text-[#78858A]">*</span>
+                      <span className="text-taupe">*</span>
                     </label>
                     <textarea
                       id="contact-requirements"
@@ -563,7 +551,7 @@ export default function ContactSection() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="cursor-pointer border-b-[1.5px] border-[#171815]/75 pb-1 text-[13px] font-medium tracking-[0.02em] text-[#171815] transition-all hover:border-[#171815] hover:opacity-70"
+                      className="cursor-pointer border-b-[1.5px] border-walnut pb-1 text-[13px] font-medium tracking-[0.02em] text-walnut transition-all hover:border-walnut-hover hover:text-walnut-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-walnut"
                     >
                       Submit Enquiry
                     </button>

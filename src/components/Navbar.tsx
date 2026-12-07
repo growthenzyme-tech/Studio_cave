@@ -28,76 +28,76 @@ const SECTION_NAV_STYLES: Record<
 > = {
   "hero-top": {
     header: "border-b border-transparent bg-transparent",
-    drawer: "bg-[#b6d0e6]/95",
+    drawer: "bg-ivory/95",
   },
   hero: {
     header:
-      "border-b border-[#171815]/10 bg-[#b6d0e6]/82 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.22)] backdrop-blur-md",
-    drawer: "bg-[#b6d0e6]/95",
+      "border-b border-[#171815]/10 bg-ivory/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-ivory/95",
   },
   about: {
     header:
-      "border-b border-[#171815]/10 bg-white/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
-    drawer: "bg-white/95",
+      "border-b border-[#171815]/10 bg-ivory/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-ivory/95",
   },
   services: {
     header:
-      "border-b border-white/12 bg-black/90 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
-    drawer: "bg-black/95",
+      "border-b border-[#171815]/12 bg-nude/92 shadow-[0_10px_30px_-18px_rgba(101,80,62,0.28)] backdrop-blur-md",
+    drawer: "bg-nude/95",
   },
   "featured-film": {
     header:
-      "border-b border-[#171815]/10 bg-white/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
-    drawer: "bg-white/95",
+      "border-b border-[#171815]/10 bg-sand/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-sand/95",
   },
   projects: {
     header:
-      "border-b border-[#171815]/10 bg-white/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
-    drawer: "bg-white/95",
+      "border-b border-[#171815]/10 bg-ivory/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-ivory/95",
   },
   "why-choose": {
     header:
-      "border-b border-[#171815]/10 bg-[#f6f4ef]/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
-    drawer: "bg-[#f6f4ef]/95",
+      "border-b border-[#171815]/10 bg-sand/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-sand/95",
   },
   "faq-dark": {
     header:
-      "border-b border-white/12 bg-[#1f1e1c]/92 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)] backdrop-blur-md",
-    drawer: "bg-[#1f1e1c]/95",
+      "border-b border-[#171815]/10 bg-sand/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-sand/95",
   },
   "faq-light": {
     header:
-      "border-b border-[#171815]/10 bg-[#f8f5f0]/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
-    drawer: "bg-[#f8f5f0]/95",
+      "border-b border-[#171815]/10 bg-ivory/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-ivory/95",
   },
   contact: {
     header:
-      "border-b border-[#171815]/10 bg-white/90 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
-    drawer: "bg-[#f2f5f8]/95",
+      "border-b border-[#171815]/10 bg-ivory/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-sand/95",
   },
   footer: {
     header:
-      "border-b border-white/12 bg-[#111111]/92 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
-    drawer: "bg-[#111111]/95",
+      "border-b border-[#171815]/12 bg-nude/92 shadow-[0_10px_30px_-18px_rgba(101,80,62,0.25)] backdrop-blur-md",
+    drawer: "bg-nude/95",
   },
   "blog-top": {
     header: "border-b border-transparent bg-transparent",
-    drawer: "bg-[#f5f4f0]/98",
+    drawer: "bg-ivory/98",
   },
   blog: {
     header:
-      "border-b border-[#171815]/10 bg-[#f5f4f0]/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
-    drawer: "bg-[#f5f4f0]/98",
+      "border-b border-[#171815]/10 bg-ivory/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-ivory/98",
   },
   "blog-light": {
     header:
-      "border-b border-[#171815]/10 bg-white/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.18)] backdrop-blur-md",
-    drawer: "bg-white/95",
+      "border-b border-[#171815]/10 bg-sand/92 shadow-[0_10px_30px_-18px_rgba(23,24,21,0.16)] backdrop-blur-md",
+    drawer: "bg-sand/95",
   },
   "blog-dark": {
     header:
-      "border-b border-white/12 bg-[#20211f]/92 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md",
-    drawer: "bg-[#20211f]/95",
+      "border-b border-[#171815]/12 bg-nude/92 shadow-[0_10px_30px_-18px_rgba(101,80,62,0.25)] backdrop-blur-md",
+    drawer: "bg-nude/95",
   },
 };
 
@@ -113,6 +113,13 @@ export default function Navbar() {
     const resolveSectionTheme = (scrollY: number): SectionTheme => {
       const probeY = 72;
       const footerEl = document.getElementById("footer");
+
+      if (pathname.startsWith("/projects")) {
+        if (footerEl && footerEl.getBoundingClientRect().top <= probeY) {
+          return "footer";
+        }
+        return scrollY <= 24 ? "blog-top" : "blog-light";
+      }
 
       if (pathname.startsWith("/blog")) {
         if (footerEl && footerEl.getBoundingClientRect().top <= probeY) {
@@ -221,6 +228,7 @@ export default function Navbar() {
     { label: "Home", href: `${homePath}#home` },
     { label: "About", href: `${homePath}#about` },
     { label: "Services", href: `${homePath}#services` },
+    { label: "Projects", href: "/projects" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: `${homePath}#contact` },
   ];
@@ -234,11 +242,6 @@ export default function Navbar() {
   const activeStyle = SECTION_NAV_STYLES[activeTheme];
   const isCompact =
     (activeTheme !== "hero-top" && activeTheme !== "blog-top") || menuOpen;
-  const isDarkTheme =
-    activeTheme === "services" ||
-    activeTheme === "faq-dark" ||
-    activeTheme === "blog-dark" ||
-    activeTheme === "footer";
 
   return (
     <header
@@ -253,17 +256,13 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={closeMenu}
-          className={`text-2xl font-semibold tracking-tight transition-colors duration-300 ${isDarkTheme ? "text-white" : "text-[#171815]"
-            }`}
+          className="text-2xl font-semibold tracking-tight text-[#171815] transition-colors duration-300"
         >
           STUDIO CAVE
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <nav
-          className={`hidden items-center gap-8 text-sm transition-colors duration-300 md:flex ${isDarkTheme ? "text-[#f5f3ee]" : "text-[#171815]"
-            }`}
-        >
+        <nav className="hidden items-center gap-8 text-sm text-[#171815] transition-colors duration-300 md:flex">
           {links.map((link) => (
             <Link
               key={link.label}
@@ -278,10 +277,7 @@ export default function Navbar() {
         {/* DESKTOP BUTTON */}
         <Link
           href={`${homePath}#contact`}
-          className={`hidden items-center gap-2 rounded-full px-5 py-3 text-sm transition md:flex ${isDarkTheme
-            ? "bg-white text-[#171815] hover:bg-[#e9e8e3]"
-            : "bg-[#171815] text-white hover:bg-[#45483d]"
-            }`}
+          className="hidden items-center gap-2 rounded-full bg-walnut px-5 py-3 text-sm text-ivory transition-colors duration-300 hover:bg-walnut-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-walnut md:flex"
         >
           Get in Touch
           <ArrowUpRight size={16} />
@@ -293,8 +289,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className={`flex items-center justify-center transition-colors duration-300 md:hidden ${isDarkTheme ? "text-white" : "text-[#171815]"
-            }`}
+          className="flex items-center justify-center text-[#171815] transition-colors duration-300 md:hidden"
         >
           {menuOpen ? <X size={27} /> : <Menu size={27} />}
         </button>
@@ -314,10 +309,7 @@ export default function Navbar() {
               key={link.label}
               href={link.href}
               onClick={closeMenu}
-              className={`border-b py-4 text-base font-medium ${isDarkTheme
-                ? "border-white/12 text-white"
-                : "border-[#171815]/10 text-[#171815]"
-                }`}
+              className="border-b border-[#171815]/10 py-4 text-base font-medium text-[#171815]"
             >
               {link.label}
             </Link>
@@ -326,10 +318,7 @@ export default function Navbar() {
           <Link
             href={`${homePath}#contact`}
             onClick={closeMenu}
-            className={`mt-5 flex w-fit items-center gap-2 rounded-full px-5 py-3 text-sm ${isDarkTheme
-              ? "bg-white text-[#171815]"
-              : "bg-[#171815] text-white"
-              }`}
+            className="mt-5 flex w-fit items-center gap-2 rounded-full bg-walnut px-5 py-3 text-sm text-ivory"
           >
             Get in
             <ArrowUpRight size={16} />
