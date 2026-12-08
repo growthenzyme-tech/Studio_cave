@@ -356,7 +356,7 @@ useEffect(() => {
 }, []);
   return (
     // tall wrapper = scroll distance for the animation
-    <div ref={wrapRef} id="home" className="relative h-[180vh] md:h-[220vh]">
+    <div ref={wrapRef} id="home" className="relative h-[125vh] md:h-[135vh]">
       <section
         ref={sectionRef}
         className="sticky top-0 h-screen w-full overflow-hidden bg-ivory text-[#171815]"

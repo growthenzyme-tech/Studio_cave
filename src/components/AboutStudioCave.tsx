@@ -27,7 +27,7 @@ export default function AboutStudioCave() {
       aria-label="About Studio Cave"
       className="relative z-40 w-full scroll-mt-16 bg-ivory text-[#171815] md:scroll-mt-20"
     >
-      <div className="w-full px-4 pt-2 pb-6 sm:px-8 sm:pt-3 sm:pb-8 md:px-12 md:pt-3 md:pb-8 lg:px-16 lg:pb-10 lg:pt-4">
+      <div className="w-full px-4 pb-6 pt-8 sm:px-8 sm:pb-8 sm:pt-10 md:px-12 md:pt-12 lg:px-16 lg:pb-10">
         {/* Two-column: video left, heading + description right */}
         <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[1.35fr_1fr] md:gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-10">
           {/* LEFT — YouTube video */}
